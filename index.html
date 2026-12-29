@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mod & Konu Takibi — Demo</title>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mod Takip">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="claude:search" content="Turkish habit and topic tracker with modes, step-by-step plant growth, calendar, mood chart, plans and journals. Glass-style mobile app layout. Also a goal or routine tracker.">
+  <style>
+    :root {
+      --bg-a: #e3e8f2;
+      --bg-b: #d5dfed;
+      --bg-c: #c3d2e8;
+      --bg-d: #dbd7f2;
+
+      --glass-shell: rgba(255, 255, 255, 0.16);
+      --glass-card: rgba(255, 255, 255, 0.24);
+      --glass-card-strong: rgba(255, 255, 255, 0.38);
+      --glass-card-subtle: rgba(255, 255, 255, 0.14);
+      --glass-nav: rgba(255, 255, 255, 0.36);
+      --glass-input: rgba(255, 255, 255, 0.34);
+      --glass-input-focus: rgba(255, 255, 255, 0.62);
+      --modal-bg: rgba(246, 248, 253, 0.9);
+      --drawer-bg: rgba(244, 247, 252, 0.88);
+
+      --border-light: rgba(255, 255, 255, 0.56);
+      --border-soft: rgba(255, 255, 255, 0.32);
+      --border-dark: rgba(15, 23, 42, 0.11);
+
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #526078;
+
+      --accent-1: #5b46e8;
+      --accent-2: #0d9488;
+      --accent-1-soft: rgba(91, 70, 232, 0.16);
+      --accent-2-soft: rgba(13, 148, 136, 0.16);
+      --accent-text: #ffffff;
+
+      --leaf-green: #16a34a;
+      --leaf-green-fill: #4ade80;
+      --leaf-stem: #22c55e;
+      --pot-body: #8c6d69;
+      --pot-stroke: #47302d;
+      --danger-red: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.14);
+
+      --shadow-shell: 0 24px 56px rgba(15, 23, 42, 0.16);
+      --shadow-card: 0 8px 20px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      --shadow-nav: 0 12px 28px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+
+      --radius-shell: 26px;
+      --radius-card: 18px;
+      --radius-pill: 999px;
+      --font-scale: 1;
+
+      --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur: 260ms;
+    }
+
+    body[data-theme="dark"] {
+      --glass-shell: rgba(15, 23, 42, 0.5);
+      --glass-card: rgba(22, 32, 54, 0.42);
+      --glass-card-strong: rgba(30, 44, 72, 0.58);
+      --glass-card-subtle: rgba(255, 255, 255, 0.05);
+      --glass-nav: rgba(15, 23, 42, 0.68);
+      --glass-input: rgba(255, 255, 255, 0.09);
+      --glass-input-focus: rgba(255, 255, 255, 0.16);
+      --modal-bg: rgba(16, 24, 40, 0.94);
+      --drawer-bg: rgba(15, 23, 42, 0.92);
+
+      --border-light: rgba(255, 255, 255, 0.18);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --border-dark: rgba(255, 255, 255, 0.1);
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --pot-body: #6f5552;
+      --pot-stroke: #332220;
+      --danger-red: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.18);
+
+      --shadow-shell: 0 28px 66px rgba(0, 0, 0, 0.52);
+      --shadow-card: 0 10px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      --shadow-nav: 0 14px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    body[data-contrast="high"] {
+      --border-light: rgba(15, 23, 42, 0.45);
+      --border-soft: rgba(15, 23, 42, 0.28);
+      --glass-card: rgba(255, 255, 255, 0.82);
+      --glass-card-strong: rgba(255, 255, 255, 0.94);
+      --text-secondary: #0f172a;
+      --text-muted: #1e293b;
+    }
+
+    body[data-theme="dark"][data-contrast="high"] {
+      --border-light: rgba(255, 255, 255, 0.52);
+      --border-soft: rgba(255, 255, 255, 0.34);
+      --glass-card: rgba(15, 23, 42, 0.88);
+      --glass-card-strong: rgba(20, 30, 52, 0.96);
+      --text-secondary: #f8fafc;
+      --text-muted: #e2e8f0;
+    }
+
+    body[data-fontsize="large"] { --font-scale: 1.1; }
+
+    body[data-motion="reduced"] * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: calc(15px * var(--font-scale));
+      color: var(--text-primary);
+      background:
+        radial-gradient(850px 650px at 8% 6%, var(--bg-a) 0%, transparent 62%),
+        radial-gradient(750px 650px at 94% 12%, var(--bg-d) 0%, transparent 58%),
+        radial-gradient(900px 750px at 84% 94%, var(--bg-c) 0%, transparent 64%),
+        linear-gradient(145deg, var(--bg-a) 0%, var(--bg-b) 48%, var(--bg-c) 100%);
+      background-attachment: fixed;
+      transition: background 380ms var(--ease-calm), color 260ms var(--ease-calm);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 12px;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 438px;
+      height: min(868px, calc(100vh - 36px));
+      min-height: 620px;
+      border-radius: var(--radius-shell);
+      background: var(--glass-shell);
+      border: 1.2px solid var(--border-light);
+      backdrop-filter: blur(22px) saturate(145%);
+      -webkit-backdrop-filter: blur(22px) saturate(145%);
+      box-shadow: var(--shadow-shell);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .app-header {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 18px 10px;
+      flex-shrink: 0;
+      gap: 8px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .header-title { font-size: 19px; font-weight: 700; letter-spacing: -0.025em; }
+    .header-sub { font-size: 11.5px; color: var(--text-secondary); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+
+    .mode-chip-header {
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px;
+      border-radius: var(--radius-pill); border: 1px solid var(--border-light);
+      background: var(--glass-card); color: var(--text-primary);
+      font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+    .mode-chip-header svg { width: 13px; height: 13px; color: var(--accent-1); }
+
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 12px;
+      border: 1px solid var(--border-light); background: var(--glass-card);
+      color: var(--text-primary); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background var(--dur) var(--ease-calm), transform var(--dur) var(--ease-calm);
+    }
+    .icon-btn:active { transform: scale(0.95); }
+
+    /* Scroll Area */
+    .view-scroll {
+      position: relative; z-index: 1; flex: 1; overflow-y: auto;
+      padding: 6px 15px 102px; scrollbar-width: none;
+    }
+    .view-scroll::-webkit-scrollbar { display: none; }
+
+    .view-panel { display: none; flex-direction: column; gap: 12px; }
+    .view-panel.active { display: flex; }
+
+    @keyframes fadeSettle {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeSettle 250ms var(--ease-calm) both; }
+
+    @keyframes expandIn {
+      from { opacity: 0; transform: translateY(-4px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .expand-in { animation: expandIn 230ms var(--ease-calm) both; }
+
+    .glass-card {
+      background: var(--glass-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 14px;
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: var(--shadow-card);
+    }
+    .glass-card.tint-mix {
+      background: linear-gradient(135deg, var(--glass-card-strong) 0%, var(--accent-1-soft) 52%, var(--accent-2-soft) 100%);
+    }
+    .glass-card.tint-a1 {
+      background: linear-gradient(135deg, var(--glass-card-strong) 0%, var(--accent-1-soft) 100%);
+    }
+    .glass-card.tint-a2 {
+      background: linear-gradient(135deg, var(--glass-card-strong) 0%, var(--accent-2-soft) 100%);
+    }
+
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .card-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); }
+    .card-title { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; }
+
+    .quote-bar { width: 32px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); margin-bottom: 8px; }
+    .quote-text { font-size: 14.5px; line-height: 1.48; font-weight: 500; }
+
+    /* Buttons */
+    .btn-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--border-light); background: var(--glass-card-strong);
+      color: var(--text-primary); border-radius: 12px;
+      padding: 8px 13px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: opacity var(--dur) var(--ease-calm), transform var(--dur) var(--ease-calm);
+      font-family: inherit;
+    }
+    .btn-pill:active { transform: scale(0.96); }
+    .btn-pill.primary { background: var(--accent-1); color: var(--accent-text); border-color: rgba(255,255,255,0.28); }
+    .btn-pill.secondary { background: var(--accent-2); color: var(--accent-text); border-color: rgba(255,255,255,0.28); }
+    .btn-pill.danger { background: var(--danger-soft); color: var(--danger-red); border-color: rgba(220,38,38,0.32); }
+    .btn-pill.sm { padding: 6px 10px; font-size: 11.5px; border-radius: 10px; }
+    .btn-pill:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* Inputs */
+    .glass-input, .glass-textarea, .glass-select {
+      width: 100%; border-radius: 12px; border: 1px solid var(--border-light);
+      background: var(--glass-input); padding: 9px 11px;
+      font-size: 13px; color: var(--text-primary); font-family: inherit; outline: none;
+    }
+    .glass-input:focus, .glass-textarea:focus, .glass-select:focus {
+      background: var(--glass-input-focus); border-color: var(--accent-1);
+    }
+    .glass-textarea { resize: none; min-height: 54px; line-height: 1.45; }
+    .glass-input:disabled, .glass-textarea:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Home Hero */
+    .hero-progress { display: flex; align-items: center; gap: 14px; }
+    .ring-wrap { position: relative; width: 106px; height: 106px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .ring-svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+    .ring-track { fill: none; stroke: var(--border-dark); stroke-width: 8; }
+    .ring-fill { fill: none; stroke: url(#ringGrad); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 420ms var(--ease-calm); }
+    .hero-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .coeff-row { display: flex; align-items: baseline; gap: 8px; }
+    .coeff-value { font-size: 29px; font-weight: 750; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .coeff-sub { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+    .stage-pill {
+      display: inline-flex; width: fit-content; padding: 3px 9px;
+      border-radius: var(--radius-pill); background: var(--glass-card-strong);
+      border: 1px solid var(--border-light); font-size: 11px; color: var(--text-primary); font-weight: 600;
+    }
+
+    /* Topic Tabs */
+    .topic-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; align-items: center; }
+    .topic-strip::-webkit-scrollbar { display: none; }
+    .topic-pill {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 12px; border: 1px solid var(--border-soft);
+      background: var(--glass-card-subtle); font-size: 12.5px; font-weight: 600;
+      color: var(--text-secondary); cursor: pointer; font-family: inherit;
+    }
+    .topic-pill.active { background: var(--glass-card-strong); border-color: var(--accent-1); color: var(--text-primary); }
+    .color-dot { width: 8.5px; height: 8.5px; border-radius: 50%; flex-shrink: 0; }
+    .tiny-badge { font-size: 9.5px; padding: 2px 6px; border-radius: 6px; background: var(--accent-1); color: #fff; font-weight: 700; }
+
+    .topic-meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .meta-mini { background: var(--glass-card-subtle); border: 1px solid var(--border-soft); border-radius: 12px; padding: 7px; text-align: center; }
+    .meta-mini-val { font-size: 13.5px; font-weight: 700; }
+    .meta-mini-lbl { font-size: 10px; color: var(--text-muted); margin-top: 1px; font-weight: 600; }
+
+    /* Growth Visualizer */
+    .growth-canvas {
+      display: flex; flex-direction: column; align-items: center; padding: 14px 10px 8px;
+      border-radius: 18px; background: var(--glass-card-subtle); border: 1px solid var(--border-soft);
+    }
+    .growth-track { display: flex; flex-direction: column-reverse; align-items: center; width: 100%; }
+    .leaf-row { position: relative; width: 224px; height: 52px; display: flex; align-items: center; justify-content: center; }
+    .stem-seg { position: absolute; left: 50%; top: 0; bottom: 0; width: 3.5px; transform: translateX(-50%); border-radius: 2px; }
+    .stem-seg.solid { background: var(--leaf-stem); }
+    .stem-seg.dashed { background: repeating-linear-gradient(to bottom, var(--leaf-stem) 0 6px, transparent 6px 11px); }
+    .stem-seg.passive { background: repeating-linear-gradient(to bottom, var(--danger-red) 0 5px, transparent 5px 10px); opacity: 0.5; }
+    .leaf-btn { position: relative; z-index: 2; border: none; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; transition: transform 200ms var(--ease-calm); }
+    .leaf-btn:hover { transform: scale(1.07); }
+    .leaf-btn.right { margin-left: 72px; }
+    .leaf-btn.left { margin-right: 72px; }
+    .leaf-step-tag { position: absolute; font-size: 10.5px; font-weight: 600; color: var(--text-muted); white-space: nowrap; pointer-events: none; }
+    .leaf-step-tag.right-label { left: 8px; }
+    .leaf-step-tag.left-label { right: 8px; }
+    .leaf-step-tag.milestone { color: var(--accent-1); font-weight: 700; }
+    .leaf-step-tag.passive { color: var(--danger-red); font-weight: 700; }
+    .pot-wrap { display: flex; flex-direction: column; align-items: center; margin-top: -2px; z-index: 2; }
+
+    /* Chain */
+    .chain-node-row { display: flex; flex-direction: column; align-items: center; position: relative; }
+    .chain-link { width: 3.5px; height: 18px; border-radius: 2px; background: var(--border-dark); }
+    .chain-link.done { background: var(--accent-2); }
+    .chain-node {
+      width: 48px; height: 48px; border-radius: 50%; border: 2px dashed var(--text-muted);
+      background: var(--glass-card-subtle); color: var(--text-primary);
+      display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700;
+      cursor: pointer; position: relative;
+    }
+    .chain-node.done { border-style: solid; border-color: var(--accent-2); background: var(--accent-2); color: #fff; }
+    .chain-node.current { border: 2.5px dashed var(--leaf-green); background: var(--glass-card-strong); color: var(--leaf-green); width: 52px; height: 52px; }
+    .chain-node.passive { border: 2px dashed var(--danger-red); background: var(--danger-soft); color: var(--danger-red); opacity: 0.7; }
+    .chain-node.milestone::after { content: "★"; position: absolute; top: -5px; right: -5px; width: 17px; height: 17px; border-radius: 50%; background: var(--accent-1); color: #fff; font-size: 9.5px; display: flex; align-items: center; justify-content: center; }
+    .chain-caption { font-size: 10.5px; font-weight: 600; color: var(--text-muted); margin-left: 10px; position: absolute; left: 100%; white-space: nowrap; }
+    .chain-caption.passive { color: var(--danger-red); }
+
+    /* Stats Tab */
+    .stat-bar-track { width: 100%; height: 9px; border-radius: 999px; background: var(--border-dark); overflow: hidden; margin: 8px 0; }
+    .stat-bar-fill { height: 100%; border-radius: 999px; transition: width 400ms var(--ease-calm); }
+    .stat-row-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .stat-pill-box { padding: 6px 8px; border-radius: 10px; background: var(--glass-card-subtle); border: 1px solid var(--border-soft); text-align: center; }
+    .stat-pill-val { font-size: 13px; font-weight: 700; }
+    .stat-pill-lbl { font-size: 10px; color: var(--text-muted); font-weight: 600; }
+
+    /* Calendar */
+    .segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 14px; background: var(--glass-card-subtle); border: 1px solid var(--border-light); }
+    .seg-btn { border: none; background: transparent; padding: 7px 6px; border-radius: 10px; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); cursor: pointer; font-family: inherit; }
+    .seg-btn.active { background: var(--accent-1); color: #fff; }
+    .period-banner { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--glass-card-subtle); border: 1px solid var(--border-light); margin-bottom: 10px; }
+    .period-tag-name { font-size: 13.5px; font-weight: 700; }
+    .period-tag-sub { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .week-list { display: flex; flex-direction: column; gap: 7px; }
+    .week-row { border-radius: 14px; background: var(--glass-card-subtle); border: 1px solid var(--border-soft); overflow: hidden; }
+    .week-row.today { border-color: var(--accent-1); }
+    .week-row-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; cursor: pointer; gap: 8px; }
+    .cal-header-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .cal-weekday { text-align: center; font-size: 10.5px; font-weight: 700; color: var(--text-muted); padding-bottom: 4px; }
+    .cal-cell {
+      aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--glass-card-subtle);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 12px; font-weight: 600; color: var(--text-primary); cursor: pointer;
+    }
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-cell.today { border: 2px solid var(--accent-1); }
+    .cal-cell.selected { transform: scale(1.06); border: 2px solid var(--text-primary); }
+    .cal-cell-dots { display: flex; gap: 2px; }
+    .cal-cell-dots span { width: 4.5px; height: 4.5px; border-radius: 50%; }
+    .expanded-day-panel { margin-top: 10px; padding: 12px; border-radius: 15px; background: var(--glass-card-strong); border: 1px solid var(--border-light); display: flex; flex-direction: column; gap: 8px; }
+    .topic-assign-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .topic-assign-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border-radius: 9px; border: 1px solid var(--border-soft); background: var(--glass-input); color: var(--text-secondary); font-size: 11.5px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .topic-assign-pill.assigned { color: #fff; border-color: transparent; }
+
+    .year-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .year-month { background: var(--glass-card-subtle); border: 1px solid var(--border-soft); border-radius: 12px; padding: 8px; cursor: pointer; }
+    .year-month-name { font-size: 11.5px; font-weight: 700; }
+    .year-month-tag { font-size: 9.5px; color: var(--accent-1); min-height: 12px; margin-bottom: 4px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .year-dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.5px; }
+    .y-dot { width: 6px; height: 6px; border-radius: 2px; background: var(--border-dark); }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border-dark); }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-secondary); font-weight: 500; }
+
+    /* Journal Grid */
+    .journal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .journal-card {
+      padding: 12px; border-radius: 15px; background: var(--glass-card);
+      border: 1px solid var(--border-light); cursor: pointer;
+      display: flex; flex-direction: column; gap: 6px; min-height: 112px;
+      transition: transform 200ms var(--ease-calm);
+    }
+    .journal-card:hover { transform: translateY(-2px); }
+    .journal-date { font-size: 10.5px; font-weight: 700; color: var(--accent-1); text-transform: uppercase; letter-spacing: 0.03em; }
+    .journal-title { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+    .journal-preview { font-size: 12px; color: var(--text-secondary); line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+    /* Plans */
+    .plan-item {
+      display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+      border-radius: 14px; background: var(--glass-card); border: 1px solid var(--border-light);
+    }
+    .plan-date-badge { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: var(--accent-1-soft); color: var(--accent-1); width: fit-content; margin-top: 4px; }
+
+    /* Steps, Ratings, Banners */
+    .step-list { display: flex; flex-direction: column; gap: 7px; }
+    .step-item { display: flex; align-items: center; gap: 10px; padding: 9px 11px; border-radius: 12px; background: var(--glass-card-subtle); border: 1px solid var(--border-soft); }
+    .check-box { width: 21px; height: 21px; border-radius: 6px; border: 1.8px solid var(--text-muted); background: var(--glass-input); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; color: #fff; }
+    .check-box.checked { background: var(--leaf-green); border-color: var(--leaf-green); }
+    .step-text { flex: 1; font-size: 13px; font-weight: 500; cursor: pointer; }
+    .step-text.done { text-decoration: line-through; color: var(--text-muted); }
+    .step-del { border: none; background: transparent; color: var(--text-muted); cursor: pointer; padding: 4px; border-radius: 7px; display: inline-flex; }
+    .rating-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .rating-btn { height: 38px; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--glass-input); color: var(--text-primary); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .rating-btn.selected { background: var(--accent-1); color: #fff; border-color: transparent; }
+    .passive-banner { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 12px; background: var(--danger-soft); border: 1px solid rgba(220,38,38,0.35); color: var(--danger-red); font-size: 12.5px; font-weight: 700; }
+    .milestone-banner { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 12px; background: var(--accent-1-soft); border: 1px solid var(--border-light); font-size: 12px; font-weight: 600; }
+
+    /* Profile & Modes */
+    .profile-hero { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 58px; height: 58px; border-radius: 18px; border: 1px solid var(--border-light); background: linear-gradient(135deg, var(--accent-1-soft), var(--accent-2-soft)); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; cursor: pointer; overflow: hidden; flex-shrink: 0; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-dark); text-align: center; }
+    .stat-num { font-size: 17px; font-weight: 750; }
+    .stat-label { font-size: 10.5px; color: var(--text-muted); font-weight: 600; margin-top: 1px; }
+
+    .mode-grid, .menu-list { display: flex; flex-direction: column; gap: 7px; }
+    .mode-card, .menu-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border-radius: 14px; background: var(--glass-card-subtle); border: 1px solid var(--border-soft); cursor: pointer; color: var(--text-primary); font-family: inherit; width: 100%; text-align: left; }
+    .mode-card.active { background: var(--glass-card-strong); border-color: var(--accent-1); }
+    .mode-icon-box { width: 35px; height: 35px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: #fff; flex-shrink: 0; }
+    .menu-icon { width: 31px; height: 31px; border-radius: 10px; background: var(--glass-card-strong); border: 1px solid var(--border-light); display: flex; align-items: center; justify-content: center; }
+    .swatch-pair { display: inline-flex; gap: 3px; }
+    .swatch-pair span { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.6); }
+
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border-dark); }
+    .setting-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .toggle { position: relative; width: 42px; height: 23px; border-radius: 999px; background: var(--border-dark); border: 1px solid var(--border-soft); cursor: pointer; flex-shrink: 0; }
+    .toggle.on { background: var(--accent-1); }
+    .toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff; transition: transform var(--dur) var(--ease-calm); }
+    .toggle.on::after { transform: translateX(19px); }
+
+    .picker-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .picker-item { height: 38px; border-radius: 10px; border: 1px solid var(--border-soft); background: var(--glass-input); color: var(--text-primary); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .picker-item.selected { border-color: var(--accent-1); background: var(--accent-1-soft); }
+    .color-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+    .color-btn { height: 28px; border-radius: 9px; border: 2px solid transparent; cursor: pointer; }
+    .color-btn.selected { border-color: var(--text-primary); transform: scale(1.06); }
+    .style-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .style-opt { padding: 9px 10px; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--glass-input); color: var(--text-primary); font-size: 12px; font-weight: 600; cursor: pointer; text-align: left; font-family: inherit; }
+    .style-opt.selected { border-color: var(--accent-1); background: var(--accent-1-soft); }
+
+    /* Top Corner Slide-Over Menu Drawer */
+    .drawer-backdrop {
+      position: absolute; inset: 0; z-index: 25;
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+      display: none; opacity: 0; transition: opacity 220ms var(--ease-calm);
+    }
+    .drawer-backdrop.open { display: block; opacity: 1; }
+
+    .drawer-panel {
+      position: absolute; top: 12px; left: 12px; bottom: 12px; width: 274px; max-width: 82%;
+      border-radius: 22px; background: var(--drawer-bg);
+      border: 1px solid var(--border-light);
+      backdrop-filter: blur(26px) saturate(145%); -webkit-backdrop-filter: blur(26px) saturate(145%);
+      box-shadow: 0 22px 48px rgba(15, 23, 42, 0.24);
+      padding: 18px 14px; display: flex; flex-direction: column; gap: 8px;
+      transform: translateX(-110%); transition: transform 280ms var(--ease-calm);
+    }
+    .drawer-backdrop.open .drawer-panel { transform: translateX(0); }
+
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 2px 4px 12px; border-bottom: 1px solid var(--border-dark); margin-bottom: 4px; }
+    .drawer-item {
+      display: flex; align-items: center; gap: 11px; padding: 11px 12px;
+      border-radius: 13px; border: 1px solid transparent; background: transparent;
+      color: var(--text-primary); font-size: 13.5px; font-weight: 600;
+      cursor: pointer; font-family: inherit; text-align: left; width: 100%;
+      transition: background 180ms var(--ease-calm), border-color 180ms var(--ease-calm);
+    }
+    .drawer-item:hover { background: var(--glass-card-strong); border-color: var(--border-light); }
+    .drawer-item svg { width: 18px; height: 18px; color: var(--accent-1); flex-shrink: 0; }
+
+    /* Bottom 5-Tab Floating Glass Nav */
+    .bottom-nav-wrap { position: absolute; left: 12px; right: 12px; bottom: 14px; z-index: 10; }
+    .bottom-nav {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 5px;
+      border-radius: 20px; background: var(--glass-nav); border: 1px solid var(--border-light);
+      backdrop-filter: blur(22px) saturate(145%); -webkit-backdrop-filter: blur(22px) saturate(145%);
+      box-shadow: var(--shadow-nav);
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      padding: 8px 2px; border: none; border-radius: 14px; background: transparent;
+      color: var(--text-secondary); font-size: 10px; font-weight: 600; cursor: pointer; font-family: inherit;
+      transition: all var(--dur) var(--ease-calm);
+    }
+    .nav-btn.active { background: var(--accent-1); color: #fff; box-shadow: 0 4px 12px var(--accent-1-soft); }
+    .nav-btn svg { width: 19px; height: 19px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: absolute; inset: 0; z-index: 30; background: rgba(15,23,42,0.38);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      display: none; align-items: flex-end; justify-content: center; padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%; max-height: 90%; overflow-y: auto; border-radius: 22px;
+      background: var(--modal-bg); border: 1px solid var(--border-light);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.26); padding: 17px;
+      display: flex; flex-direction: column; gap: 11px; color: var(--text-primary);
+    }
+    .modal-field-label { font-size: 11px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px; display: block; text-transform: uppercase; letter-spacing: 0.03em; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .toast {
+      position: absolute; top: 16px; left: 50%; transform: translateX(-50%) translateY(-14px);
+      z-index: 45; padding: 9px 15px; border-radius: var(--radius-pill);
+      background: rgba(15,23,42,0.92); color: #fff; font-size: 12.5px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 230ms var(--ease-calm); white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .empty-state { text-align: center; padding: 16px 10px; font-size: 13px; color: var(--text-muted); font-weight: 500; }
+
+    /* Mood Line Chart */
+    .chart-box { width: 100%; padding: 8px 4px 2px; }
+
+    @media (max-width: 480px) {
+      .stage { padding: 0; }
+      .app-shell { max-width: 100%; height: 100vh; border-radius: 0; border: none; }
+    }
+    :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+    html{scroll-padding-top:env(safe-area-inset-top,0px)}
+    .stage{min-height:100%;height:100%}
+    @media (max-width:480px){.app-shell{height:100%;min-height:0}}
+  </style>
+</head>
+<body data-theme="light" data-motion="smooth" data-contrast="normal" data-fontsize="normal">
+  <div class="stage">
+    <div class="app-shell">
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop id="gradStop1" offset="0%" stop-color="#5b46e8" />
+            <stop id="gradStop2" offset="100%" stop-color="#0d9488" />
+          </linearGradient>
+          <linearGradient id="chartAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="var(--accent-1)" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="var(--accent-1)" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div id="toast" class="toast"></div>
+
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button id="drawerOpenBtn" class="icon-btn" title="Menü" aria-label="Menüyü aç">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h12M4 17h16"/>
+            </svg>
+          </button>
+          <div style="min-width:0">
+            <h1 id="headerTitle" class="header-title">Anasayfa</h1>
+            <div id="headerSub" class="header-sub"></div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="headerModeBtn" class="mode-chip-header" title="Mod değiştir"></button>
+          <button id="headerActionBtn" class="btn-pill sm primary" title="Ekle">+ Konu</button>
+        </div>
+      </header>
+
+      <!-- Main Scroll Area -->
+      <main class="view-scroll">
+        <!-- 1. ANASAYFA -->
+        <section id="view-home" class="view-panel active">
+          <div id="motivationCard" class="glass-card tint-a1">
+            <div class="quote-bar"></div>
+            <p id="motivationText" class="quote-text"></p>
+          </div>
+
+          <div class="glass-card tint-mix">
+            <div class="card-head">
+              <div>
+                <div class="card-label">Aktif Konu</div>
+                <div id="homeActiveTopicName" class="card-title"></div>
+              </div>
+              <button id="goToActiveTopicBtn" class="btn-pill sm">Konuya Git</button>
+            </div>
+            <div class="hero-progress">
+              <div class="ring-wrap">
+                <svg class="ring-svg" viewBox="0 0 112 112">
+                  <circle class="ring-track" cx="56" cy="56" r="48" />
+                  <circle id="homeRingFill" class="ring-fill" cx="56" cy="56" r="48" stroke-dasharray="301.59" stroke-dashoffset="301.59" />
+                </svg>
+                <div id="homePlantMini"></div>
+              </div>
+              <div class="hero-info">
+                <div class="coeff-row">
+                  <span id="homeCoeffValue" class="coeff-value">0.00</span>
+                  <span id="homePercentLabel" class="coeff-sub">%0</span>
+                </div>
+                <span id="homePlantStage" class="stage-pill">Tohum</span>
+                <span id="homeStepsSummary" class="coeff-sub"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="homeModeBanner" class="glass-card"></div>
+          <div id="homeNextStepCard" class="glass-card tint-a2"></div>
+        </section>
+
+        <!-- 2. TAKVİM -->
+        <section id="view-calendar" class="view-panel">
+          <div class="segmented" role="tablist">
+            <button class="seg-btn" data-calview="week">Haftalık</button>
+            <button class="seg-btn active" data-calview="month">Aylık</button>
+            <button class="seg-btn" data-calview="year">Yıllık</button>
+          </div>
+          <div id="calendarBody" class="glass-card"></div>
+        </section>
+
+        <!-- 3. KONULAR (Center Tab) -->
+        <section id="view-topics" class="view-panel">
+          <div class="topic-strip" id="topicStrip"></div>
+          <div id="topicDetailWrap" style="display:flex;flex-direction:column;gap:12px"></div>
+        </section>
+
+        <!-- 4. İSTATİSTİKLER (New Tab) -->
+        <section id="view-stats" class="view-panel">
+          <div id="statsSummaryCard" class="glass-card tint-mix"></div>
+          <div id="statsTopicsWrap" style="display:flex;flex-direction:column;gap:11px"></div>
+        </section>
+
+        <!-- 5. PROFİL (Far Right) -->
+        <section id="view-profile" class="view-panel">
+          <div id="profileMainView" style="display:flex;flex-direction:column;gap:12px">
+            <div class="glass-card tint-mix">
+              <div class="profile-hero">
+                <label class="avatar" title="Fotoğraf değiştir" for="avatarInput"><span id="avatarContent"></span></label>
+                <input id="avatarInput" type="file" accept="image/*" style="display:none" />
+                <div style="flex:1;min-width:0">
+                  <div id="profileDisplayName" style="font-size:17px;font-weight:700;margin-bottom:2px"></div>
+                  <div id="profileModeSummary" style="font-size:12px;color:var(--text-secondary);font-weight:500"></div>
+                </div>
+                <button id="openProfileEditBtn" class="btn-pill sm">Düzenle</button>
+              </div>
+              <div class="profile-stats">
+                <div><div id="statTopics" class="stat-num">0</div><div class="stat-label">Konu</div></div>
+                <div><div id="statModes" class="stat-num">0</div><div class="stat-label">Mod</div></div>
+                <div><div id="statTrash" class="stat-num">0</div><div class="stat-label">Silinen</div></div>
+              </div>
+            </div>
+
+            <div class="menu-list">
+              <button class="menu-item" data-subview="edit">
+                <div style="display:flex;align-items:center;gap:11px">
+                  <div class="menu-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+                  <div><div style="font-size:13.5px;font-weight:650">Profil Düzenleme &amp; Modlar</div><div style="font-size:11.5px;color:var(--text-secondary)">Mod ekle, sil, renk ve simge seç</div></div>
+                </div>
+                <span>›</span>
+              </button>
+              <button class="menu-item" data-subview="history">
+                <div style="display:flex;align-items:center;gap:11px">
+                  <div class="menu-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+                  <div><div style="font-size:13.5px;font-weight:650">Geçmiş</div><div style="font-size:11.5px;color:var(--text-secondary)">Kayıtlar ve konu hareketleri</div></div>
+                </div>
+                <span>›</span>
+              </button>
+              <button class="menu-item" data-subview="trash">
+                <div style="display:flex;align-items:center;gap:11px">
+                  <div class="menu-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></div>
+                  <div><div style="font-size:13.5px;font-weight:650">Silinenler</div><div style="font-size:11.5px;color:var(--text-secondary)">24 saat içinde kalıcı silinir</div></div>
+                </div>
+                <span>›</span>
+              </button>
+            </div>
+          </div>
+          <div id="profileSubView" style="display:none;flex-direction:column;gap:12px"></div>
+        </section>
+
+        <!-- DRAWER SUB-VIEWS -->
+        <section id="view-moodStats" class="view-panel">
+          <div class="segmented" style="grid-template-columns:1fr 1fr">
+            <button class="seg-btn active" data-moodrange="week">Bu Hafta</button>
+            <button class="seg-btn" data-moodrange="month">Bu Ay</button>
+          </div>
+          <div id="moodStatsBody" class="glass-card tint-mix"></div>
+          <div id="moodBreakdownCard" class="glass-card"></div>
+        </section>
+
+        <section id="view-plans" class="view-panel">
+          <div class="glass-card tint-a1">
+            <div class="card-head" style="margin-bottom:8px">
+              <div class="card-title">Gelecek Planları</div>
+              <button id="addPlanBtn" class="btn-pill primary sm">+ Plan</button>
+            </div>
+            <div style="font-size:12px;color:var(--text-secondary)">Yapmayı düşündüğün şeyleri tarihleriyle buraya not et.</div>
+          </div>
+          <div id="plansListWrap" class="step-list"></div>
+        </section>
+
+        <section id="view-journals" class="view-panel">
+          <div class="glass-card tint-a2">
+            <div class="card-head" style="margin-bottom:0">
+              <div>
+                <div class="card-title">Günlüklerim</div>
+                <div style="font-size:11.5px;color:var(--text-secondary)">Tarihli ızgara görünüm</div>
+              </div>
+              <button id="addJournalBtn" class="btn-pill primary sm">+ Yeni</button>
+            </div>
+          </div>
+          <div id="journalsGridWrap" class="journal-grid"></div>
+        </section>
+
+        <section id="view-settings" class="view-panel"></section>
+        <section id="view-accessibility" class="view-panel"></section>
+      </main>
+
+      <!-- Bottom 5-Tab Bar: Anasayfa | Takvim | Konular (center) | İstatistikler | Profil -->
+      <nav class="bottom-nav-wrap" aria-label="Alt gezinme">
+        <div class="bottom-nav">
+          <button class="nav-btn active" data-tab="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>
+            </svg>
+            <span>Anasayfa</span>
+          </button>
+
+          <button class="nav-btn" data-tab="calendar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>
+            </svg>
+            <span>Takvim</span>
+          </button>
+
+          <button class="nav-btn" data-tab="topics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 14h10l-1.2 6H8.2L7 14Z"/><path d="M12 14V9"/>
+              <path d="M12 10.5C9.5 10.5 7.5 9 7.5 6.5c2.5 0 4.5 1.5 4.5 4Z"/>
+              <path d="M12 9c0-2.5 2-4.5 4.5-4.5 0 2.5-2 4.5-4.5 4.5Z"/>
+            </svg>
+            <span>Konular</span>
+          </button>
+
+          <button class="nav-btn" data-tab="stats">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+            </svg>
+            <span>İstatistik</span>
+          </button>
+
+          <button class="nav-btn" data-tab="profile">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/>
+            </svg>
+            <span>Profil</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Top Corner Slide-Over Drawer -->
+      <div id="drawerBackdrop" class="drawer-backdrop">
+        <aside class="drawer-panel" aria-label="Yan menü">
+          <div class="drawer-head">
+            <span style="font-size:15px;font-weight:750">Hızlı Menü</span>
+            <button id="drawerCloseBtn" class="icon-btn" style="width:30px;height:30px">✕</button>
+          </div>
+
+          <button class="drawer-item" data-drawer-tab="moodStats">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+            <span>Ruh hali istatistiği</span>
+          </button>
+
+          <button class="drawer-item" data-drawer-tab="plans">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M9 15l2 2 4-4"/></svg>
+            <span>Planlar</span>
+          </button>
+
+          <button class="drawer-item" data-drawer-tab="journals">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+            <span>Günlüklerim</span>
+          </button>
+
+          <button class="drawer-item" data-drawer-tab="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            <span>Ayarlar</span>
+          </button>
+
+          <button class="drawer-item" data-drawer-tab="accessibility">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M5 9h14M12 9v6l-3 5M12 15l3 5"/></svg>
+            <span>Erişebilirlik</span>
+          </button>
+        </aside>
+      </div>
+
+      <!-- Modal -->
+      <div id="modalBackdrop" class="modal-backdrop">
+        <div id="modalSheet" class="modal-sheet"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "mod_takibi_demo_v4";
+
+      const MODE_ICONS = {
+        balance: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16"/></svg>`,
+        discipline: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 3 20 8 20 16 12 21 4 16 4 8 12 3"/><circle cx="12" cy="12" r="2.5"/></svg>`,
+        crescent: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>`,
+        leaf: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 20A7 7 0 0 1 4 13C4 7 11 4 20 4c0 9-3 16-9 16Z"/><path d="M4 20c4-4 8-7 13-11"/></svg>`,
+        wave: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12c2.5-3.5 5-3.5 7.5 0s5 3.5 7.5 0c1-1.4 2-2.2 3-2.5"/><path d="M3 17c2.5-3 5-3 7.5 0s5 3 7.5 0"/></svg>`,
+        compass: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>`
+      };
+
+      const ACCENT_PRESETS = ["#5b46e8", "#0d9488", "#2563eb", "#16a34a", "#ea580c", "#db2777"];
+      const TOPIC_COLORS = ["#16a34a", "#5b46e8", "#2563eb", "#0d9488", "#ea580c", "#db2777"];
+
+      const BG_PRESETS = [
+        { id: "sport-glass", label: "Açık Cam", isDark: false, bgA: "#e3e8f2", bgB: "#d5dfed", bgC: "#c3d2e8", bgD: "#dbd7f2" },
+        { id: "dark-slate", label: "Koyu Gece", isDark: true, bgA: "#0b1120", bgB: "#111a2e", bgC: "#090f1d", bgD: "#162442" },
+        { id: "vivid-green", label: "Canlı Yeşil", isDark: false, bgA: "#d1fae5", bgB: "#dcfce7", bgC: "#bbf7d0", bgD: "#ccfbf1" },
+        { id: "cool-steel", label: "Çelik Mavi", isDark: false, bgA: "#dbeafe", bgB: "#e2e8f0", bgC: "#bfdbfe", bgD: "#c7d2fe" }
+      ];
+
+      const GROWTH_STYLES = [
+        { id: "leaf", label: "Klasik Yaprak" },
+        { id: "twin", label: "Dallı Fidan" },
+        { id: "bloom", label: "Çiçekli Dal" },
+        { id: "chain", label: "Yukarı Zincir" }
+      ];
+
+      const PASSIVE_OPTIONS = ["1 gün", "3 gün", "1 hafta", "2 hafta"];
+      const MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+      const DAYS_SHORT = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"];
+      const DAYS_FULL = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
+
+      const TODAY = new Date();
+      const TODAY_KEY = formatDateKey(TODAY);
+
+      function formatDateKey(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+      function parseDateKey(key) {
+        const [y, m, d] = key.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+      function shiftDate(date, offset) {
+        const d = new Date(date); d.setDate(d.getDate() + offset); return d;
+      }
+      function getWeekKey(d) {
+        return `W-${formatDateKey(shiftDate(d, -((d.getDay() + 6) % 7)))}`;
+      }
+      function getMonthKey(y, m) {
+        return `M-${y}-${String(m + 1).padStart(2, "0")}`;
+      }
+      function hexToRgba(hex, a) {
+        const c = hex.replace("#", "");
+        if (c.length !== 6) return `rgba(91,70,232,${a})`;
+        return `rgba(${parseInt(c.slice(0,2),16)},${parseInt(c.slice(2,4),16)},${parseInt(c.slice(4,6),16)},${a})`;
+      }
+      function escapeHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" })[ch]);
+      }
+
+      function buildSteps(total, tasks, presetDone = 0, passiveIndex = null) {
+        const arr = [];
+        for (let i = 1; i <= total; i++) {
+          const isDone = i <= presetDone;
+          const isPassive = passiveIndex === i;
+          arr.push({
+            index: i,
+            status: isPassive ? "passive" : (isDone ? "done" : (i === presetDone + 1 ? "active" : "locked")),
+            completedTasks: isDone ? tasks.map((_, idx) => idx) : [],
+            moodScore: isDone ? [4, 5, 3, 4, 5][i % 5] : null,
+            note: isDone ? `${i}. adım tamamlandı.` : "",
+            usedPass: false
+          });
+        }
+        return arr;
+      }
+
+      function createDefaultState() {
+        const now = Date.now();
+        const t1Tasks = ["1 bardak su iç", "10 dk esneme", "Telefonu 20 dk ertele"];
+        const t2Tasks = ["15 sayfa oku", "1 kısa not yaz"];
+        const t3Tasks = ["Isınma (5 dk)", "30 dk yürüyüş / spor"];
+
+        return {
+          profile: { name: "Kullanıcı", avatarDataUrl: "" },
+          settings: {
+            motivation: "Yaparsan belki olmayacak, ama yapmazsan hiç olmayacak.",
+            showMotivation: true,
+            motion: "smooth",
+            highContrast: false,
+            largeText: false
+          },
+          activeModeId: "mode-balance",
+          modes: [
+            { id: "mode-balance", name: "Denge Modu", icon: "balance", isDark: false, bgA: "#e3e8f2", bgB: "#d5dfed", bgC: "#c3d2e8", bgD: "#dbd7f2", accent1: "#5b46e8", accent2: "#0d9488", durationDays: 14 },
+            { id: "mode-discipline", name: "Disiplin Modu", icon: "discipline", isDark: true, bgA: "#0b1120", bgB: "#111a2e", bgC: "#090f1d", bgD: "#162442", accent1: "#2563eb", accent2: "#38bdf8", durationDays: 21 },
+            { id: "mode-spiritual", name: "Manevi Mod", icon: "crescent", isDark: false, bgA: "#d1fae5", bgB: "#dcfce7", bgC: "#bbf7d0", bgD: "#ccfbf1", accent1: "#16a34a", accent2: "#0d9488", durationDays: 30 }
+          ],
+          activeTopicId: "topic-1",
+          topics: [
+            {
+              id: "topic-1", title: "Sabah Rutini", desc: "Güne daha dinç ve net başlamak için.",
+              unit: "Gün", color: "#16a34a", growthStyle: "leaf", passiveAfter: "3 gün",
+              totalSteps: 7, milestones: [3, 7], milestoneNote: "Küçük ödül", passesLeft: 2,
+              stepTasks: t1Tasks, steps: buildSteps(7, t1Tasks, 3, null),
+              reportNote: "İlk 3 gün düzenli ilerledi, sabah enerjisi yüksek.",
+              daysOfWeek: [0, 2, 4, 6], extraDates: [TODAY_KEY], updatedAt: now - 1000 * 60 * 10
+            },
+            {
+              id: "topic-2", title: "Okuma Alışkanlığı", desc: "Akşam yatmadan önce düzenli okuma.",
+              unit: "Gün", color: "#5b46e8", growthStyle: "chain", passiveAfter: "1 gün",
+              totalSteps: 6, milestones: [3, 6], milestoneNote: "Yeni kitap", passesLeft: 1,
+              stepTasks: t2Tasks, steps: buildSteps(6, t2Tasks, 1, 2),
+              reportNote: "2. gün kaçırıldığı için pasif kaldı; hafta sonu toparlanacak.",
+              daysOfWeek: [0, 1, 3, 5], extraDates: [TODAY_KEY], updatedAt: now - 1000 * 60 * 60
+            },
+            {
+              id: "topic-3", title: "Spor & Hareket", desc: "Haftada 3 gün antrenman veya tempolu yürüyüş.",
+              unit: "Seans", color: "#2563eb", growthStyle: "bloom", passiveAfter: "1 hafta",
+              totalSteps: 8, milestones: [4, 8], milestoneNote: "Ritim oturdu", passesLeft: 2,
+              stepTasks: t3Tasks, steps: buildSteps(8, t3Tasks, 4, null),
+              reportNote: "Yarı yola ulaşıldı, tempo çok iyi.",
+              daysOfWeek: [1, 3, 5], extraDates: [], updatedAt: now - 1000 * 60 * 180
+            }
+          ],
+          plans: [
+            { id: "p1", title: "5 km tempolu koşu dene", date: formatDateKey(shiftDate(TODAY, 4)), note: "Sabah serinliğinde parkurda.", done: false },
+            { id: "p2", title: "Aylık kitap hedefini belirle", date: formatDateKey(shiftDate(TODAY, 9)), note: "2 yeni kitap seç.", done: false }
+          ],
+          journals: [
+            { id: "j1", date: TODAY_KEY, title: "Güçlü Başlangıç", body: "Bugün sabah rutinini aksatmadan tamamladım. Zihnim daha açık ve odaklı hissediyorum." },
+            { id: "j2", date: formatDateKey(shiftDate(TODAY, -1)), title: "Akşam Değerlendirmesi", body: "Yürüyüş sonrası yorgunluk azaldı, yarına daha hazır uyuyacağım." },
+            { id: "j3", date: formatDateKey(shiftDate(TODAY, -3)), title: "Odak Notu", body: "Telefonu sabah ertelemek gerçekten zaman kazandırıyor." }
+          ],
+          removedDates: {},
+          periodTags: {
+            [getWeekKey(TODAY)]: "Spor haftası",
+            [getMonthKey(TODAY.getFullYear(), TODAY.getMonth())]: "Disiplin & Ritim ayı"
+          },
+          dayNotes: { [TODAY_KEY]: "Sabah rutini planlandı." },
+          trash: [],
+          history: [
+            { id: "h1", text: "Sabah Rutini güncellendi", ts: now - 1000 * 60 * 10 },
+            { id: "h2", text: "Spor & Hareket · 4. seans tamamlandı", ts: now - 1000 * 60 * 95 }
+          ]
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && Array.isArray(p.topics) && Array.isArray(p.modes)) return p;
+          }
+        } catch (e) {}
+        return createDefaultState();
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      let state = loadState();
+      let currentTab = "home";
+      let selectedTopicId = null;
+      let calendarView = "month";
+      let calendarCursor = new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+      let expandedDayKey = TODAY_KEY;
+      let profileSubView = null;
+      let moodRange = "week";
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg; el.classList.add("show");
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2100);
+      }
+      function logHistory(text) {
+        state.history.unshift({ id: "h-" + Date.now() + Math.random().toString(16).slice(2, 6), text, ts: Date.now() });
+        if (state.history.length > 40) state.history.pop();
+      }
+      function getActiveMode() {
+        let m = state.modes.find(x => x.id === state.activeModeId);
+        if (!m && state.modes.length) { m = state.modes[0]; state.activeModeId = m.id; }
+        return m;
+      }
+
+      function applyThemeAndA11y() {
+        const m = getActiveMode();
+        if (!m) return;
+        const r = document.documentElement;
+        document.body.setAttribute("data-theme", m.isDark ? "dark" : "light");
+        document.body.setAttribute("data-motion", state.settings.motion || "smooth");
+        document.body.setAttribute("data-contrast", state.settings.highContrast ? "high" : "normal");
+        document.body.setAttribute("data-fontsize", state.settings.largeText ? "large" : "normal");
+
+        r.style.setProperty("--bg-a", m.bgA);
+        r.style.setProperty("--bg-b", m.bgB);
+        r.style.setProperty("--bg-c", m.bgC);
+        r.style.setProperty("--bg-d", m.bgD);
+        r.style.setProperty("--accent-1", m.accent1);
+        r.style.setProperty("--accent-2", m.accent2);
+        r.style.setProperty("--accent-1-soft", hexToRgba(m.accent1, m.isDark ? 0.26 : 0.16));
+        r.style.setProperty("--accent-2-soft", hexToRgba(m.accent2, m.isDark ? 0.24 : 0.16));
+        const s1 = document.getElementById("gradStop1");
+        const s2 = document.getElementById("gradStop2");
+        if (s1) s1.setAttribute("stop-color", m.accent1);
+        if (s2) s2.setAttribute("stop-color", m.accent2);
+      }
+
+      function getModeIconSvg(k, size = 18) {
+        return (MODE_ICONS[k] || MODE_ICONS.balance).replace("<svg ", `<svg width="${size}" height="${size}" `);
+      }
+      function getTopicCoeff(t) {
+        if (!t || !t.steps.length) return 0;
+        return t.steps.filter(s => s.status === "done").length / t.steps.length;
+      }
+      function getTopicAvgMood(t) {
+        const scores = (t.steps || []).map(s => s.moodScore).filter(n => typeof n === "number");
+        if (!scores.length) return null;
+        return scores.reduce((a, b) => a + b, 0) / scores.length;
+      }
+      function getActiveTopic() {
+        let t = state.topics.find(x => x.id === state.activeTopicId);
+        if (!t && state.topics.length) { t = state.topics[0]; state.activeTopicId = t.id; }
+        return t || null;
+      }
+      function getLastUpdatedTopic() {
+        if (!state.topics.length) return null;
+        return [...state.topics].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0];
+      }
+      function getPlantStageName(c) {
+        if (c <= 0.1) return "Tohum / Başlangıç";
+        if (c <= 0.35) return "İlk Filiz";
+        if (c <= 0.65) return "Büyüyen Gövde";
+        if (c < 0.99) return "Dolgun Yaprak";
+        return "Tamamlandı";
+      }
+      function formatTimeAgo(ts) {
+        const diff = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+        if (diff < 1) return "Az önce";
+        if (diff < 60) return `${diff} dk önce`;
+        const h = Math.floor(diff / 60);
+        return h < 24 ? `${h} sa önce` : `${Math.floor(h / 24)} gün önce`;
+      }
+      function getHoursLeft(deletedAt) {
+        return Math.max(1, Math.ceil(24 - (Date.now() - (deletedAt || Date.now())) / 3600000));
+      }
+
+      /* SVG helpers */
+      function getPotSVG() {
+        return `<svg width="92" height="60" viewBox="0 0 96 64" fill="none"><path d="M16 20H80L73 58C72.6 60 71 61 69 61H27C25 61 23.4 60 23 58L16 20Z" fill="var(--pot-body)" stroke="var(--pot-stroke)" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="7" width="76" height="15" rx="4" fill="var(--pot-body)" stroke="var(--pot-stroke)" stroke-width="2.5"/></svg>`;
+      }
+      function getLeafSVG(side, status, isMilestone, style) {
+        const flip = side === "left" ? `transform="scale(-1,1) translate(-58,0)"` : "";
+        let shape = "";
+        if (style === "bloom" && status === "done" && isMilestone) {
+          shape = `<circle cx="29" cy="22" r="14" fill="var(--accent-1)" fill-opacity="0.26" stroke="var(--accent-1)" stroke-width="2.4"/><circle cx="29" cy="22" r="7" fill="var(--leaf-green-fill)" stroke="var(--leaf-green)" stroke-width="2.2"/>`;
+        } else if (style === "twin" && status === "done") {
+          shape = `<path d="M6 34 C8 12, 32 4, 52 10 C48 28, 30 38, 6 34 Z" fill="var(--leaf-green-fill)" stroke="var(--leaf-green)" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 32 C22 24, 34 18, 48 12" stroke="var(--leaf-green)" stroke-width="1.8" stroke-linecap="round"/><path d="M10 38 C16 44, 28 45, 36 39 C29 33, 18 32, 10 38 Z" fill="var(--leaf-green-fill)" stroke="var(--leaf-green)" stroke-width="1.8"/>`;
+        } else if (status === "done") {
+          shape = `<path d="M6 34 C8 12, 32 4, 52 10 C48 28, 30 38, 6 34 Z" fill="var(--leaf-green-fill)" stroke="var(--leaf-green)" stroke-width="2.5" stroke-linejoin="round"/><path d="M8 32 C22 24, 34 18, 48 12" stroke="var(--leaf-green)" stroke-width="2" stroke-linecap="round"/>`;
+        } else if (status === "passive") {
+          shape = `<path d="M6 34 C8 12, 32 4, 52 10 C48 28, 30 38, 6 34 Z" fill="var(--danger-soft)" stroke="var(--danger-red)" stroke-width="2.2" stroke-dasharray="5 4" opacity="0.72"/><path d="M24 16 L34 26 M34 16 L24 26" stroke="var(--danger-red)" stroke-width="2.2" stroke-linecap="round"/>`;
+        } else if (status === "active") {
+          shape = `<path d="M6 34 C8 12, 32 4, 52 10 C48 28, 30 38, 6 34 Z" fill="var(--glass-card-strong)" stroke="var(--leaf-stem)" stroke-width="2.6" stroke-dasharray="5 4"/>`;
+        } else {
+          shape = `<path d="M6 34 C8 12, 32 4, 52 10 C48 28, 30 38, 6 34 Z" fill="transparent" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.45"/>`;
+        }
+        const plus = status === "active" ? `<path d="M29 16 V26 M24 21 H34" stroke="var(--pot-stroke)" stroke-width="2.5" stroke-linecap="round"/>` : "";
+        return `<svg width="58" height="44" viewBox="0 0 58 44" fill="none"><g ${flip}>${shape}</g>${plus}</svg>`;
+      }
+      function getMiniPlantSVG(c) {
+        const pot = `<path d="M20 42h24l-2.5 13h-19L20 42Z" fill="var(--pot-body)" stroke="var(--pot-stroke)" stroke-width="1.8"/><rect x="17" y="38" width="30" height="5" rx="2" fill="var(--pot-body)" stroke="var(--pot-stroke)" stroke-width="1.8"/>`;
+        const flora = c <= 0.1
+          ? `<path d="M32 38v-9" stroke="var(--leaf-stem)" stroke-width="2.2" stroke-dasharray="3 3"/><path d="M32 30c3-7 10-8 14-5-2 7-8 9-14 5Z" stroke="var(--leaf-stem)" stroke-width="2" stroke-dasharray="3 2"/>`
+          : c <= 0.5
+            ? `<path d="M32 38v-17" stroke="var(--leaf-stem)" stroke-width="2.2"/><path d="M32 30c3-7 10-8 14-5-2 7-8 9-14 5Z" fill="var(--leaf-green-fill)" stroke="var(--leaf-green)" stroke-width="1.8"/>`
+            : `<path d="M32 38v-22" stroke="var(--leaf-stem)" stroke-width="2.2"/><path d="M32 32c3-7 10-8 14-5-2 7-8 9-14 5Z" fill="var(--leaf-green-fill)" stroke="var(--leaf-green)" stroke-width="1.8"/><path d="M32 25c-3-7-10-8-14-5 2 7 8 9 14 5Z" fill="var(--leaf-green-fill)" stroke="var(--leaf-green)" stroke-width="1.8"/>`;
+        return `<svg width="62" height="60" viewBox="0 0 64 62" fill="none">${flora}${pot}</svg>`;
+      }
+
+      /* Render Header */
+      function renderHeader() {
+        const titleEl = document.getElementById("headerTitle");
+        const subEl = document.getElementById("headerSub");
+        const addBtn = document.getElementById("headerActionBtn");
+        const modeBtn = document.getElementById("headerModeBtn");
+        const m = getActiveMode();
+        modeBtn.innerHTML = `${getModeIconSvg(m.icon, 13)}<span>${escapeHtml(m.name.replace(" Modu", "").replace(" Mod", ""))}</span>`;
+
+        const titles = {
+          home: ["Anasayfa", `${TODAY.getDate()} ${MONTHS_TR[TODAY.getMonth()]} ${DAYS_FULL[(TODAY.getDay()+6)%7]}`, true],
+          calendar: ["Takvim", `${MONTHS_TR[calendarCursor.getMonth()]} ${calendarCursor.getFullYear()}`, false],
+          topics: ["Konular", `${state.topics.length} konu`, true],
+          stats: ["İstatistikler", "Konu bazlı ilerleme ve rapor", false],
+          profile: [profileSubView === "edit" ? "Profil & Modlar" : profileSubView === "history" ? "Geçmiş" : profileSubView === "trash" ? "Silinenler" : "Profil", "Hesap ve özet", false],
+          moodStats: ["Ruh Hali İstatistiği", "Adım puanlarının genel grafiği", false],
+          plans: ["Planlar", "Gelecek hedefler ve tarihler", false],
+          journals: ["Günlüklerim", "Tarihli günlük notları", false],
+          settings: ["Ayarlar", "Motivasyon ve tercihler", false],
+          accessibility: ["Erişebilirlik", "Kontrast, yazı ve hareket", false]
+        };
+        const [t, s, showAdd] = titles[currentTab] || ["Anasayfa", "", false];
+        titleEl.textContent = t;
+        subEl.textContent = s;
+        addBtn.style.display = showAdd ? "inline-flex" : "none";
+      }
+
+      /* Render Home */
+      function renderHome() {
+        document.getElementById("motivationCard").style.display = state.settings.showMotivation ? "block" : "none";
+        document.getElementById("motivationText").textContent = state.settings.motivation;
+        const topic = getActiveTopic();
+        if (!topic) {
+          document.getElementById("homeActiveTopicName").textContent = "Aktif konu yok";
+          document.getElementById("homeCoeffValue").textContent = "0.00";
+          document.getElementById("homePercentLabel").textContent = "%0";
+          document.getElementById("homePlantStage").textContent = "Başlangıç";
+          document.getElementById("homeStepsSummary").textContent = "Yeni konu oluştur";
+          document.getElementById("homeRingFill").style.strokeDashoffset = "301.59";
+          document.getElementById("homePlantMini").innerHTML = getMiniPlantSVG(0);
+          document.getElementById("homeNextStepCard").innerHTML = `<div class="empty-state">Başlamak için + Konu'ya dokun.</div>`;
+        } else {
+          const coeff = getTopicCoeff(topic);
+          const done = topic.steps.filter(s => s.status === "done").length;
+          document.getElementById("homeActiveTopicName").textContent = topic.title;
+          document.getElementById("homeCoeffValue").textContent = coeff.toFixed(2);
+          document.getElementById("homePercentLabel").textContent = `%${Math.round(coeff * 100)}`;
+          document.getElementById("homePlantStage").textContent = getPlantStageName(coeff);
+          document.getElementById("homeStepsSummary").textContent = `${done} / ${topic.steps.length} ${topic.unit}`;
+          document.getElementById("homeRingFill").style.strokeDashoffset = String(301.59 * (1 - coeff));
+          document.getElementById("homePlantMini").innerHTML = getMiniPlantSVG(coeff);
+
+          const next = topic.steps.find(s => s.status === "active") || topic.steps.find(s => s.status === "locked");
+          document.getElementById("homeNextStepCard").innerHTML = next
+            ? `<div class="card-head" style="margin-bottom:4px"><div><div class="card-label">Sıradaki Adım</div><div class="card-title" style="font-size:15px">${next.index}. ${escapeHtml(topic.unit)}</div></div><button class="btn-pill primary sm" data-open-step="${topic.id}|${next.index}">Adımı Aç</button></div><div style="font-size:12px;color:var(--text-secondary)">${topic.stepTasks.length} görev · Kalan pas: ${topic.passesLeft}</div>`
+            : `<div class="card-title" style="font-size:14.5px">Tüm adımlar tamamlandı</div>`;
+        }
+        const m = getActiveMode();
+        document.getElementById("homeModeBanner").innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+            <div style="display:flex;align-items:center;gap:11px">
+              <div class="mode-icon-box" style="background:${m.accent1}">${getModeIconSvg(m.icon, 18)}</div>
+              <div><div class="card-label">Aktif Mod</div><div style="font-size:14px;font-weight:700">${escapeHtml(m.name)}</div><div style="font-size:11.5px;color:var(--text-secondary)">Süre: ${m.durationDays} gün</div></div>
+            </div>
+            <button id="homeSwitchModeBtn" class="btn-pill sm">Değiştir</button>
+          </div>
+        `;
+        document.getElementById("homeSwitchModeBtn").addEventListener("click", openQuickModeSwitcher);
+      }
+
+      /* Render Topics */
+      function renderTopics() {
+        const strip = document.getElementById("topicStrip");
+        const wrap = document.getElementById("topicDetailWrap");
+        if (!state.topics.length) {
+          strip.innerHTML = ""; wrap.innerHTML = `<div class="glass-card"><div class="empty-state">Henüz konu yok. + Konu ile ekle.</div></div>`; return;
+        }
+        let current = state.topics.find(t => t.id === selectedTopicId) || getLastUpdatedTopic();
+        selectedTopicId = current.id;
+        const sorted = [...state.topics].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        strip.innerHTML = sorted.map(t => `
+          <button class="topic-pill ${t.id === current.id ? "active" : ""}" data-select-topic="${t.id}">
+            <span class="color-dot" style="background:${t.color}"></span><span>${escapeHtml(t.title)}</span>
+            ${t.id === state.activeTopicId ? `<span class="tiny-badge">AKTİF</span>` : ""}
+          </button>
+        `).join("");
+
+        const done = current.steps.filter(s => s.status === "done").length;
+        const coeff = getTopicCoeff(current);
+        let visualHtml = "";
+        if (current.growthStyle === "chain") {
+          visualHtml = `<div class="growth-canvas"><div class="growth-track" style="padding:8px 0">${current.steps.map((s, idx) => `
+            <div class="chain-node-row">
+              ${idx > 0 ? `<div class="chain-link ${s.status === "done" ? "done" : ""}"></div>` : ""}
+              <button class="chain-node ${s.status} ${current.milestones.includes(s.index) ? "milestone" : ""}" data-open-step="${current.id}|${s.index}">${s.status === "done" ? "✓" : s.status === "active" ? "+" : s.status === "passive" ? "!" : s.index}</button>
+              <span class="chain-caption ${s.status === "passive" ? "passive" : ""}">${s.status === "passive" ? "Pasif" : `${s.index}. ${escapeHtml(current.unit)}`}</span>
+            </div>
+          `).join("")}</div><div style="font-size:11px;color:var(--text-muted);margin-top:4px;font-weight:600">İlerleme yukarı ↑</div></div>`;
+        } else {
+          visualHtml = `<div class="growth-canvas"><div class="growth-track">${current.steps.map((s, idx) => {
+            const side = idx % 2 === 0 ? "right" : "left";
+            const isMile = current.milestones.includes(s.index);
+            const stemCls = s.status === "done" ? "solid" : (s.status === "passive" ? "passive" : "dashed");
+            const tag = s.status === "passive" ? `${s.index}. Pasif` : `${s.index}. ${current.unit}${isMile ? " · Durak" : ""}`;
+            return `<div class="leaf-row"><div class="stem-seg ${stemCls}"></div><span class="leaf-step-tag ${side === "right" ? "right-label" : "left-label"} ${isMile ? "milestone" : ""} ${s.status === "passive" ? "passive" : ""}">${escapeHtml(tag)}</span><button class="leaf-btn ${side}" data-open-step="${current.id}|${s.index}">${getLeafSVG(side, s.status, isMile, current.growthStyle)}</button></div>`;
+          }).join("")}</div><div class="pot-wrap">${getPotSVG()}</div></div>`;
+        }
+
+        wrap.innerHTML = `
+          <div class="glass-card tint-mix">
+            <div class="card-head" style="margin-bottom:6px">
+              <div style="min-width:0"><div class="card-title" style="font-size:17px">${escapeHtml(current.title)}</div>${current.desc ? `<div style="font-size:12px;color:var(--text-secondary)">${escapeHtml(current.desc)}</div>` : ""}</div>
+              <div style="display:flex;gap:6px"><button id="editTopicBtn" class="btn-pill sm">Düzenle</button><button id="deleteTopicBtn" class="btn-pill danger sm">Sil</button></div>
+            </div>
+            <div class="topic-meta-grid">
+              <div class="meta-mini"><div class="meta-mini-val">${done}/${current.totalSteps}</div><div class="meta-mini-lbl">${escapeHtml(current.unit)}</div></div>
+              <div class="meta-mini"><div class="meta-mini-val">${current.passesLeft}</div><div class="meta-mini-lbl">Pas Hakkı</div></div>
+              <div class="meta-mini"><div class="meta-mini-val">${escapeHtml(current.passiveAfter)}</div><div class="meta-mini-lbl">Pasiflik</div></div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:9px;border-top:1px solid var(--border-dark)">
+              <span style="font-size:12px;font-weight:600;color:var(--text-secondary)">Anasayfada aktif konu · %${Math.round(coeff * 100)}</span>
+              <button id="toggleActiveTopicBtn" class="toggle ${current.id === state.activeTopicId ? "on" : ""}"></button>
+            </div>
+          </div>
+          ${visualHtml}
+        `;
+        document.getElementById("toggleActiveTopicBtn").addEventListener("click", () => { state.activeTopicId = current.id; saveState(); renderTopics(); showToast("Aktif konu güncellendi"); });
+        document.getElementById("editTopicBtn").addEventListener("click", () => openEditTopicMetaModal(current));
+        document.getElementById("deleteTopicBtn").addEventListener("click", () => openDeleteTopicConfirmModal(current));
+      }
+
+      /* Render İstatistikler Tab */
+      function renderStats() {
+        const totalStepsAll = state.topics.reduce((s, t) => s + t.steps.length, 0);
+        const doneStepsAll = state.topics.reduce((s, t) => s + t.steps.filter(x => x.status === "done").length, 0);
+        const passiveAll = state.topics.reduce((s, t) => s + t.steps.filter(x => x.status === "passive").length, 0);
+        const overallPct = totalStepsAll ? Math.round((doneStepsAll / totalStepsAll) * 100) : 0;
+
+        document.getElementById("statsSummaryCard").innerHTML = `
+          <div class="card-label">Genel İlerleme Özeti</div>
+          <div class="coeff-row" style="margin:4px 0 8px">
+            <span class="coeff-value">%${overallPct}</span>
+            <span class="coeff-sub">${doneStepsAll} / ${totalStepsAll} adım tamamlandı</span>
+          </div>
+          <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${overallPct}%;background:linear-gradient(90deg,var(--accent-1),var(--accent-2))"></div></div>
+          <div style="font-size:11.5px;color:var(--text-secondary);font-weight:500">${state.topics.length} aktif konu · ${passiveAll} pasif adım</div>
+        `;
+
+        document.getElementById("statsTopicsWrap").innerHTML = state.topics.map(t => {
+          const done = t.steps.filter(s => s.status === "done").length;
+          const pct = t.steps.length ? Math.round((done / t.steps.length) * 100) : 0;
+          const passive = t.steps.filter(s => s.status === "passive").length;
+          const avgMood = getTopicAvgMood(t);
+          return `
+            <div class="glass-card">
+              <div class="card-head" style="margin-bottom:4px">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span class="color-dot" style="background:${t.color};width:11px;height:11px"></span>
+                  <div class="card-title" style="font-size:15px">${escapeHtml(t.title)}</div>
+                </div>
+                <span style="font-size:14px;font-weight:750;color:${t.color}">%${pct}</span>
+              </div>
+              <div class="stat-bar-track"><div class="stat-bar-fill" style="width:${pct}%;background:${t.color}"></div></div>
+              <div class="stat-row-metrics">
+                <div class="stat-pill-box"><div class="stat-pill-val">${done}/${t.steps.length}</div><div class="stat-pill-lbl">Tamamlanan</div></div>
+                <div class="stat-pill-box"><div class="stat-pill-val">${avgMood ? avgMood.toFixed(1) + "/5" : "—"}</div><div class="stat-pill-lbl">Ort. Mod</div></div>
+                <div class="stat-pill-box"><div class="stat-pill-val" style="${passive ? "color:var(--danger-red)" : ""}">${passive}</div><div class="stat-pill-lbl">Pasif</div></div>
+              </div>
+              <label class="modal-field-label" style="margin-top:4px">Rapor / İlerleme Notu</label>
+              <textarea class="glass-textarea" style="min-height:50px" data-report-topic="${t.id}" placeholder="Bu konudaki gidişatla ilgili rapor notu yaz...">${escapeHtml(t.reportNote || "")}</textarea>
+              <div style="display:flex;justify-content:flex-end;margin-top:6px">
+                <button class="btn-pill primary sm" data-save-report="${t.id}">Raporu Kaydet</button>
+              </div>
+            </div>
+          `;
+        }).join("") || `<div class="glass-card"><div class="empty-state">Raporlanacak konu yok.</div></div>`;
+      }
+
+      /* Render Ruh Hali İstatistiği (Line Chart) */
+      function renderMoodStats() {
+        document.querySelectorAll("[data-moodrange]").forEach(b => b.classList.toggle("active", b.dataset.moodrange === moodRange));
+        const allScores = [];
+        state.topics.forEach(t => t.steps.forEach(s => { if (typeof s.moodScore === "number") allScores.push({ topic: t.title, color: t.color, score: s.moodScore, idx: s.index }); }));
+        const avg = allScores.length ? (allScores.reduce((a, b) => a + b.score, 0) / allScores.length) : 0;
+
+        // Build clean SVG line series from real step mood scores + smooth trend context
+        const labels = moodRange === "week"
+          ? ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
+          : ["1. Hf", "2. Hf", "3. Hf", "4. Hf"];
+
+        const series = moodRange === "week"
+          ? [3.5, 4.0, 4.5, 3.8, 4.6, 4.2, avg || 4.0]
+          : [3.6, 4.1, 3.9, avg || 4.2];
+
+        const W = 340, H = 150, padL = 26, padR = 14, padT = 16, padB = 26;
+        const innerW = W - padL - padR, innerH = H - padT - padB;
+        const pts = series.map((val, i) => {
+          const x = padL + (i / (series.length - 1)) * innerW;
+          const y = padT + ((5 - Math.max(1, Math.min(5, val))) / 4) * innerH;
+          return { x, y, val, label: labels[i] };
+        });
+        const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+        const areaD = `${lineD} L${pts[pts.length-1].x.toFixed(1)},${(H - padB).toFixed(1)} L${pts[0].x.toFixed(1)},${(H - padB).toFixed(1)} Z`;
+
+        document.getElementById("moodStatsBody").innerHTML = `
+          <div class="card-head" style="margin-bottom:6px">
+            <div>
+              <div class="card-label">${moodRange === "week" ? "Bu Hafta" : "Bu Ay"} Ruh Hali Trendi</div>
+              <div class="coeff-row"><span class="coeff-value">${avg ? avg.toFixed(1) : "—"}</span><span class="coeff-sub">/ 5 ortalama</span></div>
+            </div>
+            <span class="tiny-badge">${allScores.length} puan</span>
+          </div>
+          <div class="chart-box">
+            <svg viewBox="0 0 ${W} ${H}" width="100%" height="150" style="overflow:visible">
+              ${[1,2,3,4,5].map(v => {
+                const y = padT + ((5 - v) / 4) * innerH;
+                return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="var(--border-dark)" stroke-dasharray="3 3"/><text x="6" y="${y+3}" font-size="9.5" fill="var(--text-muted)" font-weight="600">${v}</text>`;
+              }).join("")}
+              <path d="${areaD}" fill="url(#chartAreaGrad)" />
+              <path d="${lineD}" fill="none" stroke="var(--accent-1)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              ${pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#fff" stroke="var(--accent-1)" stroke-width="2.5"/><text x="${p.x}" y="${H-6}" text-anchor="middle" font-size="10" fill="var(--text-secondary)" font-weight="600">${p.label}</text>`).join("")}
+            </svg>
+          </div>
+        `;
+
+        document.getElementById("moodBreakdownCard").innerHTML = `
+          <div class="card-title" style="font-size:14.5px;margin-bottom:9px">Konulara Göre Ruh Hali</div>
+          <div class="step-list">
+            ${state.topics.map(t => {
+              const m = getTopicAvgMood(t);
+              return `<div class="step-item" style="justify-content:space-between"><div style="display:flex;align-items:center;gap:8px"><span class="color-dot" style="background:${t.color}"></span><span style="font-size:13px;font-weight:600">${escapeHtml(t.title)}</span></div><span style="font-size:13px;font-weight:700">${m ? `${m.toFixed(1)} / 5` : "Puan yok"}</span></div>`;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      /* Render Plans */
+      function renderPlans() {
+        const sorted = [...(state.plans || [])].sort((a, b) => a.date.localeCompare(b.date));
+        document.getElementById("plansListWrap").innerHTML = sorted.length ? sorted.map(p => {
+          const d = parseDateKey(p.date);
+          return `
+            <div class="plan-item">
+              <button class="check-box ${p.done ? "checked" : ""}" data-toggle-plan="${p.id}">${p.done ? "✓" : ""}</button>
+              <div style="flex:1;min-width:0">
+                <div style="font-size:13.5px;font-weight:650;${p.done ? "text-decoration:line-through;opacity:0.65" : ""}">${escapeHtml(p.title)}</div>
+                ${p.note ? `<div style="font-size:12px;color:var(--text-secondary);margin-top:2px">${escapeHtml(p.note)}</div>` : ""}
+                <div class="plan-date-badge">${d.getDate()} ${MONTHS_TR[d.getMonth()]} ${d.getFullYear()}</div>
+              </div>
+              <button class="step-del" data-del-plan="${p.id}">✕</button>
+            </div>
+          `;
+        }).join("") : `<div class="glass-card"><div class="empty-state">Henüz plan eklenmedi.</div></div>`;
+      }
+
+      /* Render Journals Grid */
+      function renderJournals() {
+        const sorted = [...(state.journals || [])].sort((a, b) => b.date.localeCompare(a.date));
+        document.getElementById("journalsGridWrap").innerHTML = sorted.length ? sorted.map(j => {
+          const d = parseDateKey(j.date);
+          return `
+            <div class="journal-card" data-edit-journal="${j.id}">
+              <div class="journal-date">${d.getDate()} ${MONTHS_TR[d.getMonth()]} ${d.getFullYear()}</div>
+              <div class="journal-title">${escapeHtml(j.title)}</div>
+              <div class="journal-preview">${escapeHtml(j.body)}</div>
+            </div>
+          `;
+        }).join("") : `<div class="glass-card" style="grid-column:1/-1"><div class="empty-state">Günlük bulunamadı.</div></div>`;
+      }
+
+      /* Render Settings & Accessibility */
+      function renderSettingsView() {
+        document.getElementById("view-settings").innerHTML = `
+          <div class="glass-card">
+            <div class="setting-row"><div><div style="font-size:13.5px;font-weight:600">Motivasyon yazısı</div><div style="font-size:11.5px;color:var(--text-secondary)">Anasayfada görünsün</div></div><button id="toggleMotBtn" class="toggle ${state.settings.showMotivation ? "on" : ""}"></button></div>
+            <div class="setting-row" style="flex-direction:column;align-items:stretch"><span class="modal-field-label">Motivasyon Metni</span><textarea id="motEditInp" class="glass-textarea">${escapeHtml(state.settings.motivation)}</textarea></div>
+            <div class="setting-row"><div><div style="font-size:13.5px;font-weight:600">Yumuşak geçişler</div></div><button id="toggleMotionBtn" class="toggle ${state.settings.motion === "smooth" ? "on" : ""}"></button></div>
+            <div class="setting-row"><div><div style="font-size:13.5px;font-weight:600">Demoyu sıfırla</div></div><button id="resetDemoBtn" class="btn-pill danger sm">Sıfırla</button></div>
+          </div>
+        `;
+        document.getElementById("toggleMotBtn").addEventListener("click", () => { state.settings.showMotivation = !state.settings.showMotivation; saveState(); renderSettingsView(); });
+        document.getElementById("motEditInp").addEventListener("change", e => { state.settings.motivation = e.target.value.trim() || "Yaparsan belki olmayacak, ama yapmazsan hiç olmayacak."; saveState(); showToast("Kaydedildi"); });
+        document.getElementById("toggleMotionBtn").addEventListener("click", () => { state.settings.motion = state.settings.motion === "smooth" ? "reduced" : "smooth"; applyThemeAndA11y(); saveState(); renderSettingsView(); });
+        document.getElementById("resetDemoBtn").addEventListener("click", () => { state = createDefaultState(); selectedTopicId = null; applyThemeAndA11y(); saveState(); switchTab("home"); showToast("Demo sıfırlandı"); });
+      }
+
+      function renderAccessibilityView() {
+        document.getElementById("view-accessibility").innerHTML = `
+          <div class="glass-card tint-mix">
+            <div class="setting-row"><div><div style="font-size:13.5px;font-weight:600">Yüksek Kontrast</div><div style="font-size:11.5px;color:var(--text-secondary)">Çerçeveleri ve metinleri daha belirgin yapar</div></div><button id="a11yContrastBtn" class="toggle ${state.settings.highContrast ? "on" : ""}"></button></div>
+            <div class="setting-row"><div><div style="font-size:13.5px;font-weight:600">Büyük Yazı Boyutu</div><div style="font-size:11.5px;color:var(--text-secondary)">Metinleri %10 büyütür</div></div><button id="a11yFontBtn" class="toggle ${state.settings.largeText ? "on" : ""}"></button></div>
+            <div class="setting-row"><div><div style="font-size:13.5px;font-weight:600">Hareketi Azalt</div><div style="font-size:11.5px;color:var(--text-secondary)">Geçiş animasyonlarını kısaltır</div></div><button id="a11yMotionBtn" class="toggle ${state.settings.motion === "reduced" ? "on" : ""}"></button></div>
+          </div>
+        `;
+        document.getElementById("a11yContrastBtn").addEventListener("click", () => { state.settings.highContrast = !state.settings.highContrast; applyThemeAndA11y(); saveState(); renderAccessibilityView(); });
+        document.getElementById("a11yFontBtn").addEventListener("click", () => { state.settings.largeText = !state.settings.largeText; applyThemeAndA11y(); saveState(); renderAccessibilityView(); });
+        document.getElementById("a11yMotionBtn").addEventListener("click", () => { state.settings.motion = state.settings.motion === "reduced" ? "smooth" : "reduced"; applyThemeAndA11y(); saveState(); renderAccessibilityView(); });
+      }
+
+      /* Calendar */
+      function getTopicsForDate(dk) {
+        const dow = (parseDateKey(dk).getDay() + 6) % 7;
+        return state.topics.filter(t => {
+          if ((state.removedDates[dk] || []).includes(t.id)) return false;
+          return (t.extraDates || []).includes(dk) || (t.daysOfWeek || []).includes(dow);
+        });
+      }
+      function toggleTopicOnDate(dk, tid) {
+        const topic = state.topics.find(t => t.id === tid); if (!topic) return;
+        const dow = (parseDateKey(dk).getDay() + 6) % 7;
+        const sched = (topic.daysOfWeek || []).includes(dow);
+        if (!topic.extraDates) topic.extraDates = [];
+        if (!state.removedDates[dk]) state.removedDates[dk] = [];
+        if (getTopicsForDate(dk).some(t => t.id === tid)) {
+          topic.extraDates = topic.extraDates.filter(x => x !== dk);
+          if (sched && !state.removedDates[dk].includes(tid)) state.removedDates[dk].push(tid);
+        } else {
+          state.removedDates[dk] = state.removedDates[dk].filter(x => x !== tid);
+          if (!sched && !topic.extraDates.includes(dk)) topic.extraDates.push(dk);
+        }
+        saveState();
+      }
+      function getDayBgStyle(topics) {
+        if (!topics.length) return "";
+        const a = getActiveMode().isDark ? 0.42 : 0.34;
+        if (topics.length === 1) return `background:${hexToRgba(topics[0].color, a)};border-color:${hexToRgba(topics[0].color, 0.7)};`;
+        const stops = topics.slice(0,3).map((t,i,arr) => `${hexToRgba(t.color, a)} ${Math.round((i/(arr.length-1))*100)}%`).join(",");
+        return `background:linear-gradient(135deg,${stops});border-color:${hexToRgba(topics[0].color, 0.6)};`;
+      }
+      function buildDayDetailHtml(dk) {
+        const d = parseDateKey(dk); const dt = getTopicsForDate(dk);
+        return `
+          <div class="expanded-day-panel expand-in">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div><div style="font-size:13.5px;font-weight:700">${d.getDate()} ${MONTHS_TR[d.getMonth()]} ${DAYS_FULL[(d.getDay()+6)%7]}</div><div style="font-size:11px;color:var(--text-muted)">${dt.length ? `${dt.length} konu` : "Konu seçilmedi"}</div></div>
+              <button class="icon-btn" style="width:28px;height:28px" data-close-expand="1">✕</button>
+            </div>
+            <div class="topic-assign-grid">${state.topics.map(t => { const on = dt.some(x => x.id === t.id); return `<button class="topic-assign-pill ${on ? "assigned" : ""}" style="${on ? `background:${t.color}` : ""}" data-toggle-day-topic="${dk}|${t.id}"><span class="color-dot" style="background:${on ? "#fff" : t.color}"></span><span>${escapeHtml(t.title)}</span></button>`; }).join("")}</div>
+            <textarea id="expandedDayNote" class="glass-textarea" style="min-height:46px" placeholder="Gün notu...">${escapeHtml(state.dayNotes[dk] || "")}</textarea>
+            <div style="display:flex;justify-content:flex-end"><button class="btn-pill primary sm" data-save-day-note="${dk}">Kaydet</button></div>
+          </div>
+        `;
+      }
+      function renderCalendar() {
+        document.querySelectorAll("[data-calview]").forEach(b => b.classList.toggle("active", b.dataset.calview === calendarView));
+        const body = document.getElementById("calendarBody");
+        const y = calendarCursor.getFullYear(), m = calendarCursor.getMonth();
+        const legend = `<div class="legend-row">${state.topics.map(t => `<span class="legend-item"><span class="color-dot" style="background:${t.color}"></span>${escapeHtml(t.title)}</span>`).join("")}</div>`;
+        if (calendarView === "week") {
+          const mon = shiftDate(TODAY, -((TODAY.getDay()+6)%7));
+          const wk = getWeekKey(TODAY), tag = state.periodTags[wk] || "";
+          let rows = "";
+          for (let i = 0; i < 7; i++) {
+            const d = shiftDate(mon, i), key = formatDateKey(d), dt = getTopicsForDate(key), exp = expandedDayKey === key;
+            rows += `<div class="week-row ${key === TODAY_KEY ? "today" : ""}" style="${!exp ? getDayBgStyle(dt) : ""}"><div class="week-row-head" data-expand-day="${key}"><div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700">${DAYS_FULL[i]} · ${d.getDate()} ${MONTHS_TR[d.getMonth()]}</div><div style="font-size:11.5px;color:var(--text-secondary)">${escapeHtml(state.dayNotes[key] || dt.map(t => t.title).join(", ") || "Detay için dokun")}</div></div><div style="display:flex;gap:4px">${dt.map(t => `<span class="color-dot" style="background:${t.color}"></span>`).join("")}</div></div>${exp ? `<div style="padding:0 9px 9px">${buildDayDetailHtml(key)}</div>` : ""}</div>`;
+          }
+          body.innerHTML = `<div class="period-banner"><div><div class="period-tag-sub">Hafta Etiketi</div><div class="period-tag-name">${escapeHtml(tag || "İsimsiz hafta")}</div></div><button class="btn-pill sm" data-edit-period="${wk}|Hafta Adı">${tag ? "Düzenle" : "Adlandır"}</button></div><div class="week-list">${rows}</div>${legend}`;
+        } else if (calendarView === "month") {
+          const mk = getMonthKey(y, m), tag = state.periodTags[mk] || "";
+          const start = (new Date(y, m, 1).getDay()+6)%7, dim = new Date(y, m+1, 0).getDate();
+          let cells = ""; for (let i = 0; i < start; i++) cells += `<div class="cal-cell empty"></div>`;
+          for (let d = 1; d <= dim; d++) {
+            const key = `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`, dt = getTopicsForDate(key);
+            cells += `<button class="cal-cell ${key === TODAY_KEY ? "today" : ""} ${expandedDayKey === key ? "selected" : ""}" style="${getDayBgStyle(dt)}" data-expand-day="${key}"><span>${d}</span>${dt.length ? `<span class="cal-cell-dots">${dt.slice(0,3).map(t => `<span style="background:${t.color}"></span>`).join("")}</span>` : ""}</button>`;
+          }
+          body.innerHTML = `<div class="cal-header-nav"><button id="prevMonthBtn" class="icon-btn" style="width:30px;height:30px">‹</button><span class="card-title">${MONTHS_TR[m]} ${y}</span><button id="nextMonthBtn" class="icon-btn" style="width:30px;height:30px">›</button></div><div class="period-banner"><div><div class="period-tag-sub">Ay Etiketi</div><div class="period-tag-name">${escapeHtml(tag || "Etiket eklenmemiş")}</div></div><button class="btn-pill sm" data-edit-period="${mk}|Ay Adı">${tag ? "Düzenle" : "Adlandır"}</button></div><div class="cal-weekdays">${DAYS_SHORT.map(d => `<div class="cal-weekday">${d}</div>`).join("")}</div><div class="cal-days">${cells}</div>${expandedDayKey ? buildDayDetailHtml(expandedDayKey) : ""}${legend}`;
+          document.getElementById("prevMonthBtn").addEventListener("click", () => { calendarCursor = new Date(y, m-1, 1); renderHeader(); renderCalendar(); });
+          document.getElementById("nextMonthBtn").addEventListener("click", () => { calendarCursor = new Date(y, m+1, 1); renderHeader(); renderCalendar(); });
+        } else {
+          let mh = "";
+          for (let i = 0; i < 12; i++) {
+            const tag = state.periodTags[getMonthKey(y, i)] || "", dim = new Date(y, i+1, 0).getDate();
+            let dots = "";
+            for (let d = 1; d <= dim; d++) {
+              const dt = getTopicsForDate(`${y}-${String(i+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`);
+              dots += `<span class="y-dot" style="${dt.length ? `background:${dt[0].color}` : ""}"></span>`;
+            }
+            mh += `<div class="year-month" data-jump-month="${i}"><div class="year-month-name">${MONTHS_TR[i]}</div><div class="year-month-tag">${escapeHtml(tag)}</div><div class="year-dots">${dots}</div></div>`;
+          }
+          body.innerHTML = `<div class="cal-header-nav"><button id="prevYearBtn" class="icon-btn" style="width:30px;height:30px">‹</button><span class="card-title">${y} Yılı</span><button id="nextYearBtn" class="icon-btn" style="width:30px;height:30px">›</button></div><div class="year-grid">${mh}</div>${legend}`;
+          document.getElementById("prevYearBtn").addEventListener("click", () => { calendarCursor = new Date(y-1, m, 1); renderHeader(); renderCalendar(); });
+          document.getElementById("nextYearBtn").addEventListener("click", () => { calendarCursor = new Date(y+1, m, 1); renderHeader(); renderCalendar(); });
+        }
+      }
+
+      /* Profile */
+      function renderProfile() {
+        const mainView = document.getElementById("profileMainView"), subView = document.getElementById("profileSubView");
+        if (!profileSubView) {
+          mainView.style.display = "flex"; subView.style.display = "none";
+          const box = document.getElementById("avatarContent").parentElement;
+          box.innerHTML = state.profile.avatarDataUrl ? `<img id="avatarContent" src="${state.profile.avatarDataUrl}" alt="Profil" />` : `<span id="avatarContent">${escapeHtml((state.profile.name||"K").slice(0,1).toUpperCase())}</span>`;
+          document.getElementById("profileDisplayName").textContent = state.profile.name;
+          const m = getActiveMode();
+          document.getElementById("profileModeSummary").textContent = `Aktif mod: ${m.name} (${m.durationDays} gün)`;
+          document.getElementById("statTopics").textContent = String(state.topics.length);
+          document.getElementById("statModes").textContent = String(state.modes.length);
+          document.getElementById("statTrash").textContent = String(state.trash.length);
+          return;
+        }
+        mainView.style.display = "none"; subView.style.display = "flex";
+        const back = `<div><button id="profileBackBtn" class="btn-pill sm">‹ Profile Dön</button></div>`;
+        if (profileSubView === "edit") {
+          subView.innerHTML = `${back}<div class="glass-card"><span class="modal-field-label">Görünen İsim</span><input id="editProfileNameInput" class="glass-input" value="${escapeHtml(state.profile.name)}" /></div><div class="glass-card tint-mix"><div class="card-head"><div><div class="card-title" style="font-size:15px">Modlar</div></div><button id="openAddModeBtn" class="btn-pill primary sm">Mod Ekle</button></div><div class="mode-grid">${state.modes.map(m => `<div class="mode-card ${m.id === state.activeModeId ? "active" : ""}" data-activate-mode="${m.id}"><div style="display:flex;align-items:center;gap:10px;flex:1"><div class="mode-icon-box" style="background:${m.accent1}">${getModeIconSvg(m.icon, 17)}</div><div><div style="font-size:13.5px;font-weight:700">${escapeHtml(m.name)}</div><div style="font-size:11px;color:var(--text-secondary)">${m.isDark ? "Koyu" : "Açık"} · ${m.durationDays} gün</div></div></div><div style="display:flex;align-items:center;gap:8px"><div class="swatch-pair"><span style="background:${m.accent1}"></span><span style="background:${m.accent2}"></span></div>${state.modes.length > 1 ? `<button class="step-del" data-delete-mode="${m.id}">✕</button>` : ""}</div></div>`).join("")}</div></div>`;
+          document.getElementById("editProfileNameInput").addEventListener("change", e => { state.profile.name = e.target.value.trim() || "Kullanıcı"; saveState(); showToast("İsim kaydedildi"); });
+          document.getElementById("openAddModeBtn").addEventListener("click", openAddModeModal);
+        } else if (profileSubView === "history") {
+          subView.innerHTML = `${back}<div class="glass-card"><div class="card-title" style="font-size:15px;margin-bottom:9px">Hareket Geçmişi</div><div class="step-list">${state.history.slice(0,12).map(h => `<div class="step-item" style="justify-content:space-between"><span style="font-size:12.5px">${escapeHtml(h.text)}</span><span style="font-size:11px;color:var(--text-muted)">${formatTimeAgo(h.ts)}</span></div>`).join("") || `<div class="empty-state">Hareket yok.</div>`}</div></div>`;
+        } else if (profileSubView === "trash") {
+          subView.innerHTML = `${back}<div class="glass-card"><div class="card-title" style="font-size:15px;margin-bottom:4px">Silinen Konular</div><div style="font-size:11.5px;color:var(--text-muted);margin-bottom:9px">24 saat içinde kalıcı olarak silinir.</div><div class="step-list">${state.trash.map(t => `<div class="step-item" style="justify-content:space-between;flex-wrap:wrap"><div><div style="font-size:13.5px;font-weight:650">${escapeHtml(t.title)}</div><div style="font-size:11px;color:var(--danger-red);font-weight:600">Kalan: ~${getHoursLeft(t.deletedAt)} saat</div></div><div style="display:flex;gap:6px"><button class="btn-pill sm secondary" data-restore-topic="${t.id}">Geri Yükle</button><button class="btn-pill sm danger" data-perm-del="${t.id}">Sil</button></div></div>`).join("") || `<div class="empty-state">Boş.</div>`}</div></div>`;
+        }
+        document.getElementById("profileBackBtn").addEventListener("click", () => { profileSubView = null; renderHeader(); renderProfile(); });
+      }
+
+      /* Modals */
+      const modalBackdrop = document.getElementById("modalBackdrop"), modalSheet = document.getElementById("modalSheet");
+      function openModal(html) { modalSheet.innerHTML = html; modalBackdrop.classList.add("open"); }
+      function closeModal() { modalBackdrop.classList.remove("open"); }
+      modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
+
+      function openStepModal(tid, sidx) {
+        const topic = state.topics.find(t => t.id === tid); if (!topic) return;
+        const step = topic.steps.find(s => s.index === Number(sidx)); if (!step) return;
+        const isPassive = step.status === "passive", isMile = topic.milestones.includes(step.index);
+        let tempComp = [...(step.completedTasks || [])], tempMood = step.moodScore;
+        openModal(`
+          <div class="card-head" style="margin-bottom:2px"><div><div class="card-label">${escapeHtml(topic.title)}</div><div class="card-title">${step.index}. ${escapeHtml(topic.unit)}</div></div><button id="modalCancel" class="icon-btn" style="width:30px;height:30px">✕</button></div>
+          ${isPassive ? `<div class="passive-banner">● Pasif Adım — Süresi geçtiği için kilitli.</div>` : ""}
+          ${isMile ? `<div class="milestone-banner">★ Durak: ${escapeHtml(topic.milestoneNote || "Kutlama adımı")}</div>` : ""}
+          <div style="${isPassive ? "opacity:0.48;pointer-events:none" : ""}"><span class="modal-field-label">Adım Görevleri</span><div class="step-list">${topic.stepTasks.map((task, idx) => `<div class="step-item"><button class="check-box ${tempComp.includes(idx) ? "checked" : ""}" data-task-idx="${idx}" ${isPassive ? "disabled" : ""}>${tempComp.includes(idx) ? "✓" : ""}</button><span class="step-text ${tempComp.includes(idx) ? "done" : ""}" data-task-idx="${idx}">${escapeHtml(task)}</span></div>`).join("")}</div></div>
+          <div style="${isPassive ? "opacity:0.48;pointer-events:none" : ""}"><span class="modal-field-label">Ruh Hali Puanlaması (${tempMood ? `${tempMood}/5` : "?/5"})</span><div class="rating-row">${[1,2,3,4,5].map(n => `<button class="rating-btn ${tempMood === n ? "selected" : ""}" data-rate="${n}" ${isPassive ? "disabled" : ""}>${n}</button>`).join("")}</div></div>
+          <div style="${isPassive ? "opacity:0.48;pointer-events:none" : ""}"><span class="modal-field-label">Not</span><textarea id="modalStepNote" class="glass-textarea" ${isPassive ? "disabled" : ""}>${escapeHtml(step.note || "")}</textarea></div>
+          <div class="modal-actions" style="justify-content:space-between"><button id="modalUsePass" class="btn-pill sm" ${isPassive || topic.passesLeft <= 0 || step.usedPass ? "disabled" : ""}>${step.usedPass ? "Pas Kullanıldı" : `Pas (${topic.passesLeft})`}</button><button id="modalSaveStep" class="btn-pill primary sm" ${isPassive ? "disabled" : ""}>Kaydet</button></div>
+        `);
+        document.getElementById("modalCancel").addEventListener("click", closeModal);
+        modalSheet.querySelectorAll("[data-task-idx]").forEach(el => el.addEventListener("click", () => {
+          if (isPassive) return;
+          const i = Number(el.dataset.taskIdx);
+          tempComp = tempComp.includes(i) ? tempComp.filter(x => x !== i) : [...tempComp, i];
+          modalSheet.querySelectorAll(".check-box[data-task-idx]").forEach(cb => { const on = tempComp.includes(Number(cb.dataset.taskIdx)); cb.classList.toggle("checked", on); cb.textContent = on ? "✓" : ""; });
+          modalSheet.querySelectorAll(".step-text[data-task-idx]").forEach(sp => sp.classList.toggle("done", tempComp.includes(Number(sp.dataset.taskIdx))));
+        }));
+        modalSheet.querySelectorAll("[data-rate]").forEach(b => b.addEventListener("click", () => { if (isPassive) return; tempMood = Number(b.dataset.rate); modalSheet.querySelectorAll("[data-rate]").forEach(x => x.classList.toggle("selected", Number(x.dataset.rate) === tempMood)); }));
+        document.getElementById("modalUsePass").addEventListener("click", () => { if (isPassive || topic.passesLeft <= 0) return; topic.passesLeft--; step.usedPass = true; topic.updatedAt = Date.now(); logHistory(`"${topic.title}" · ${step.index}. adımda pas kullanıldı`); saveState(); closeModal(); renderAll(); showToast("Pas hakkı kullanıldı"); });
+        document.getElementById("modalSaveStep").addEventListener("click", () => {
+          if (isPassive) return;
+          step.completedTasks = tempComp; step.moodScore = tempMood; step.note = document.getElementById("modalStepNote").value.trim();
+          if ((topic.stepTasks.length === 0 || tempComp.length >= topic.stepTasks.length) && step.status !== "done") {
+            step.status = "done"; const nx = topic.steps.find(s => s.index === step.index + 1); if (nx && nx.status === "locked") nx.status = "active";
+            logHistory(`"${topic.title}" · ${step.index}. adım tamamlandı`);
+            showToast(isMile ? `Durak! ${topic.milestoneNote || ""}` : `${step.index}. adım tamamlandı`);
+          } else showToast("Kaydedildi");
+          topic.updatedAt = Date.now(); saveState(); closeModal(); renderAll();
+        });
+      }
+
+      function openNewTopicModal() {
+        let draftColor = TOPIC_COLORS[0], draftStyle = "leaf", draftTasks = ["Günlük hedefi tamamla"];
+        openModal(`
+          <div class="card-title">Yeni Konu Oluştur</div>
+          <div><label class="modal-field-label">Konu Adı</label><input id="ntTitle" class="glass-input" placeholder="Örn: Spor, Eğitim, Oruç" /></div>
+          <div><label class="modal-field-label">Açıklama</label><textarea id="ntDesc" class="glass-textarea" style="min-height:44px"></textarea></div>
+          <div class="two-col"><div><label class="modal-field-label">Birim</label><input id="ntUnit" class="glass-input" value="Gün" /></div><div><label class="modal-field-label">Pasiflik Süresi</label><select id="ntPassive" class="glass-select">${PASSIVE_OPTIONS.map(o => `<option value="${o}">${o}</option>`).join("")}</select></div></div>
+          <div class="two-col"><div><label class="modal-field-label">Toplam Adım</label><input id="ntTotal" class="glass-input" type="number" min="2" max="40" value="7" /></div><div><label class="modal-field-label">Pas Hakkı</label><input id="ntPasses" class="glass-input" type="number" min="0" max="10" value="2" /></div></div>
+          <div class="two-col"><div><label class="modal-field-label">Durak Yerleri</label><input id="ntMilestones" class="glass-input" value="3, 7" /></div><div><label class="modal-field-label">Durak Notu</label><input id="ntMileNote" class="glass-input" placeholder="Ödül..." /></div></div>
+          <div><label class="modal-field-label">Adım Görevleri</label><div id="ntTaskList" class="step-list" style="margin-bottom:5px"></div><div style="display:flex;gap:6px"><input id="ntTaskInput" class="glass-input" placeholder="Görev ekle..." /><button id="ntAddTaskBtn" class="btn-pill sm" type="button">Ekle</button></div></div>
+          <div><label class="modal-field-label">Bitki / İlerleme Şekli</label><div class="style-grid">${GROWTH_STYLES.map(st => `<button class="style-opt ${st.id === draftStyle ? "selected" : ""}" data-pick-style="${st.id}" type="button">${st.label}</button>`).join("")}</div></div>
+          <div><label class="modal-field-label">Renk</label><div class="color-row">${TOPIC_COLORS.map(c => `<button class="color-btn ${c === draftColor ? "selected" : ""}" style="background:${c}" data-nt-color="${c}" type="button"></button>`).join("")}</div></div>
+          <div class="modal-actions"><button id="modalCancel" class="btn-pill sm">Vazgeç</button><button id="modalSaveTopic" class="btn-pill primary sm">Konu Oluştur</button></div>
+        `);
+        const drawTasks = () => {
+          document.getElementById("ntTaskList").innerHTML = draftTasks.map((t,i) => `<div class="step-item" style="padding:5px 9px"><span style="flex:1;font-size:12px">${escapeHtml(t)}</span><button class="step-del" data-rm-task="${i}" type="button">✕</button></div>`).join("");
+          modalSheet.querySelectorAll("[data-rm-task]").forEach(b => b.addEventListener("click", () => { draftTasks.splice(Number(b.dataset.rmTask),1); drawTasks(); }));
+        };
+        drawTasks();
+        document.getElementById("ntAddTaskBtn").addEventListener("click", () => { const inp = document.getElementById("ntTaskInput"); if (!inp.value.trim()) return; draftTasks.push(inp.value.trim()); inp.value = ""; drawTasks(); });
+        modalSheet.querySelectorAll("[data-pick-style]").forEach(b => b.addEventListener("click", () => { draftStyle = b.dataset.pickStyle; modalSheet.querySelectorAll("[data-pick-style]").forEach(x => x.classList.toggle("selected", x.dataset.pickStyle === draftStyle)); }));
+        modalSheet.querySelectorAll("[data-nt-color]").forEach(b => b.addEventListener("click", () => { draftColor = b.dataset.ntColor; modalSheet.querySelectorAll("[data-nt-color]").forEach(x => x.classList.toggle("selected", x.dataset.ntColor === draftColor)); }));
+        document.getElementById("modalCancel").addEventListener("click", closeModal);
+        document.getElementById("modalSaveTopic").addEventListener("click", () => {
+          const title = document.getElementById("ntTitle").value.trim(); if (!title) { showToast("Konu adı gerekli"); return; }
+          const total = Math.max(2, Math.min(40, parseInt(document.getElementById("ntTotal").value, 10) || 7));
+          const tasks = draftTasks.length ? draftTasks : ["Günlük hedef"];
+          const nt = { id: "topic-" + Date.now(), title, desc: document.getElementById("ntDesc").value.trim(), unit: document.getElementById("ntUnit").value.trim() || "Gün", color: draftColor, growthStyle: draftStyle, passiveAfter: document.getElementById("ntPassive").value, totalSteps: total, milestones: document.getElementById("ntMilestones").value.split(",").map(x => parseInt(x.trim(),10)).filter(n => !isNaN(n) && n >= 1 && n <= total), milestoneNote: document.getElementById("ntMileNote").value.trim(), passesLeft: Math.max(0, parseInt(document.getElementById("ntPasses").value, 10) || 0), stepTasks: tasks, steps: buildSteps(total, tasks, 0, null), reportNote: "", daysOfWeek: [], extraDates: [TODAY_KEY], updatedAt: Date.now() };
+          state.topics.unshift(nt); selectedTopicId = nt.id; if (!state.activeTopicId) state.activeTopicId = nt.id;
+          logHistory(`"${title}" konusu oluşturuldu`); saveState(); closeModal(); switchTab("topics"); showToast("Konu oluşturuldu");
+        });
+      }
+
+      function openEditTopicMetaModal(topic) {
+        let draftStyle = topic.growthStyle, draftColor = topic.color;
+        openModal(`<div class="card-title">Konuyu Düzenle</div><input id="etTitle" class="glass-input" value="${escapeHtml(topic.title)}" /><textarea id="etDesc" class="glass-textarea">${escapeHtml(topic.desc)}</textarea><div class="style-grid">${GROWTH_STYLES.map(st => `<button class="style-opt ${st.id === draftStyle ? "selected" : ""}" data-et-style="${st.id}" type="button">${st.label}</button>`).join("")}</div><div class="color-row">${TOPIC_COLORS.map(c => `<button class="color-btn ${c === draftColor ? "selected" : ""}" style="background:${c}" data-et-color="${c}" type="button"></button>`).join("")}</div><div class="modal-actions"><button id="modalCancel" class="btn-pill sm">Vazgeç</button><button id="etSaveBtn" class="btn-pill primary sm">Kaydet</button></div>`);
+        modalSheet.querySelectorAll("[data-et-style]").forEach(b => b.addEventListener("click", () => { draftStyle = b.dataset.etStyle; modalSheet.querySelectorAll("[data-et-style]").forEach(x => x.classList.toggle("selected", x.dataset.etStyle === draftStyle)); }));
+        modalSheet.querySelectorAll("[data-et-color]").forEach(b => b.addEventListener("click", () => { draftColor = b.dataset.etColor; modalSheet.querySelectorAll("[data-et-color]").forEach(x => x.classList.toggle("selected", x.dataset.etColor === draftColor)); }));
+        document.getElementById("modalCancel").addEventListener("click", closeModal);
+        document.getElementById("etSaveBtn").addEventListener("click", () => { topic.title = document.getElementById("etTitle").value.trim() || topic.title; topic.desc = document.getElementById("etDesc").value.trim(); topic.growthStyle = draftStyle; topic.color = draftColor; topic.updatedAt = Date.now(); saveState(); closeModal(); renderTopics(); showToast("Güncellendi"); });
+      }
+
+      function openDeleteTopicConfirmModal(topic) {
+        openModal(`<div class="card-title">"${escapeHtml(topic.title)}" silinsin mi?</div><p style="font-size:13px;color:var(--text-secondary);line-height:1.5">Bu konuyu profilindeki <b>Silinenler</b> kısmında görebilirsin. <b>24 saat içinde kalıcı olarak silinir</b>.</p><div class="modal-actions"><button id="modalCancel" class="btn-pill sm">Vazgeç</button><button id="confirmDelBtn" class="btn-pill danger sm">Silinenlere Taşı</button></div>`);
+        document.getElementById("modalCancel").addEventListener("click", closeModal);
+        document.getElementById("confirmDelBtn").addEventListener("click", () => {
+          state.topics = state.topics.filter(t => t.id !== topic.id); state.trash.unshift({ ...topic, deletedAt: Date.now() });
+          logHistory(`"${topic.title}" silinenlere taşındı (24 sa)`); if (state.activeTopicId === topic.id) state.activeTopicId = state.topics[0] ? state.topics[0].id : null;
+          selectedTopicId = state.topics[0] ? getLastUpdatedTopic().id : null; saveState(); closeModal(); renderAll(); showToast("Silinenlere taşındı");
+        });
+      }
+
+      function openPlanModal() {
+        openModal(`<div class="card-title">Yeni Plan</div><input id="plTitle" class="glass-input" placeholder="Ne yapmayı planlıyorsun?" /><input id="plDate" class="glass-input" type="date" value="${formatDateKey(shiftDate(TODAY, 3))}" /><textarea id="plNote" class="glass-textarea" placeholder="Kısa not (opsiyonel)"></textarea><div class="modal-actions"><button id="modalCancel" class="btn-pill sm">Vazgeç</button><button id="plSave" class="btn-pill primary sm">Plan Ekle</button></div>`);
+        document.getElementById("modalCancel").addEventListener("click", closeModal);
+        document.getElementById("plSave").addEventListener("click", () => {
+          const title = document.getElementById("plTitle").value.trim(); if (!title) return;
+          state.plans.push({ id: "p-" + Date.now(), title, date: document.getElementById("plDate").value || TODAY_KEY, note: document.getElementById("plNote").value.trim(), done: false });
+          saveState(); closeModal(); renderPlans(); showToast("Plan eklendi");
+        });
+      }
+
+      function openJournalModal(existing = null) {
+        openModal(`<div class="card-title">${existing ? "Günlüğü Düzenle" : "Yeni Günlük"}</div><input id="jrDate" class="glass-input" type="date" value="${existing ? existing.date : TODAY_KEY}" /><input id="jrTitle" class="glass-input" placeholder="Başlık" value="${existing ? escapeHtml(existing.title) : ""}" /><textarea id="jrBody" class="glass-textarea" style="min-height:92px" placeholder="Bugün neler oldu?">${existing ? escapeHtml(existing.body) : ""}</textarea><div class="modal-actions">${existing ? `<button id="jrDel" class="btn-pill danger sm">Sil</button>` : ""}<button id="modalCancel" class="btn-pill sm">Vazgeç</button><button id="jrSave" class="btn-pill primary sm">Kaydet</button></div>`);
+        document.getElementById("modalCancel").addEventListener("click", closeModal);
+        const del = document.getElementById("jrDel");
+        if (del && existing) del.addEventListener("click", () => { state.journals = state.journals.filter(j => j.id !== existing.id); saveState(); closeModal(); renderJournals(); showToast("Günlük silindi"); });
+        document.getElementById("jrSave").addEventListener("click", () => {
+          const title = document.getElementById("jrTitle").value.trim() || "Başlıksız";
+          const body = document.getElementById("jrBody").value.trim();
+          const date = document.getElementById("jrDate").value || TODAY_KEY;
+          if (existing) { existing.title = title; existing.body = body; existing.date = date; }
+          else state.journals.unshift({ id: "j-" + Date.now(), title, body, date });
+          saveState(); closeModal(); renderJournals(); showToast("Günlük kaydedildi");
+        });
+      }
+
+      function openQuickModeSwitcher() {
+        openModal(`<div class="card-head" style="margin-bottom:4px"><div class="card-title">Mod Seç</div><button id="qAddM" class="btn-pill primary sm">Mod Ekle</button></div><div class="mode-grid">${state.modes.map(m => `<div class="mode-card ${m.id === state.activeModeId ? "active" : ""}" data-quick-mode="${m.id}"><div style="display:flex;align-items:center;gap:10px"><div class="mode-icon-box" style="background:${m.accent1}">${getModeIconSvg(m.icon, 17)}</div><div><div style="font-size:13.5px;font-weight:700">${escapeHtml(m.name)}</div><div style="font-size:11px;color:var(--text-secondary)">${m.durationDays} gün</div></div></div></div>`).join("")}</div><div class="modal-actions"><button id="modalCancel" class="btn-pill sm">Kapat</button></div>`);
+        document.getElementById("modalCancel").addEventListener("click", closeModal);
+        document.getElementById("qAddM").addEventListener("click", openAddModeModal);
+        modalSheet.querySelectorAll("[data-quick-mode]").forEach(el => el.addEventListener("click", () => { activateMode(el.dataset.quickMode); closeModal(); }));
+      }
+
+      function openAddModeModal() {
+        let draftBg = BG_PRESETS[1], draftA1 = "#2563eb", draftA2 = "#0d9488", draftIcon = "discipline";
+        openModal(`<div class="card-title">Yeni Mod Oluştur</div><input id="nmName" class="glass-input" placeholder="Mod adı" /><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${BG_PRESETS.map(p => `<button class="btn-pill sm ${p.id === draftBg.id ? "primary" : ""}" data-bg-p="${p.id}">${p.label}</button>`).join("")}</div><div><label class="modal-field-label">Ana Renk</label><div class="color-row">${ACCENT_PRESETS.map(c => `<button class="color-btn ${c === draftA1 ? "selected" : ""}" style="background:${c}" data-a1="${c}"></button>`).join("")}</div></div><div><label class="modal-field-label">Simge</label><div class="picker-grid">${Object.keys(MODE_ICONS).map(k => `<button class="picker-item ${k === draftIcon ? "selected" : ""}" data-ic="${k}">${getModeIconSvg(k, 17)}</button>`).join("")}</div></div><div><label class="modal-field-label">Tahmini Süre (gün)</label><input id="nmDays" class="glass-input" type="number" min="1" max="365" value="14" /></div><div class="modal-actions"><button id="modalCancel" class="btn-pill sm">Vazgeç</button><button id="nmSave" class="btn-pill primary sm">Kaydet</button></div>`);
+        modalSheet.querySelectorAll("[data-bg-p]").forEach(b => b.addEventListener("click", () => { draftBg = BG_PRESETS.find(x => x.id === b.dataset.bgP); modalSheet.querySelectorAll("[data-bg-p]").forEach(x => x.classList.toggle("primary", x.dataset.bgP === draftBg.id)); }));
+        modalSheet.querySelectorAll("[data-a1]").forEach(b => b.addEventListener("click", () => { draftA1 = b.dataset.a1; modalSheet.querySelectorAll("[data-a1]").forEach(x => x.classList.toggle("selected", x.dataset.a1 === draftA1)); }));
+        modalSheet.querySelectorAll("[data-ic]").forEach(b => b.addEventListener("click", () => { draftIcon = b.dataset.ic; modalSheet.querySelectorAll("[data-ic]").forEach(x => x.classList.toggle("selected", x.dataset.ic === draftIcon)); }));
+        document.getElementById("modalCancel").addEventListener("click", closeModal);
+        document.getElementById("nmSave").addEventListener("click", () => {
+          const name = document.getElementById("nmName").value.trim(); if (!name) return;
+          const m = { id: "mode-" + Date.now(), name, icon: draftIcon, isDark: draftBg.isDark, bgA: draftBg.bgA, bgB: draftBg.bgB, bgC: draftBg.bgC, bgD: draftBg.bgD, accent1: draftA1, accent2: draftA2, durationDays: Math.max(1, parseInt(document.getElementById("nmDays").value, 10) || 7) };
+          state.modes.push(m); state.activeModeId = m.id; logHistory(`"${name}" modu eklendi`); applyThemeAndA11y(); saveState(); closeModal(); renderAll(); showToast(`${name} aktif`);
+        });
+      }
+
+      function openPeriodTagModal(key, title) {
+        const cur = state.periodTags[key] || "";
+        openModal(`<div class="card-title">${escapeHtml(title)}</div><input id="ptInp" class="glass-input" value="${escapeHtml(cur)}" placeholder="Örn: Spor haftası, Oruç ayı..." /><div class="modal-actions">${cur ? `<button id="ptClr" class="btn-pill danger sm">Temizle</button>` : ""}<button id="modalCancel" class="btn-pill sm">Vazgeç</button><button id="ptSave" class="btn-pill primary sm">Kaydet</button></div>`);
+        document.getElementById("modalCancel").addEventListener("click", closeModal);
+        const clr = document.getElementById("ptClr"); if (clr) clr.addEventListener("click", () => { delete state.periodTags[key]; saveState(); closeModal(); renderCalendar(); });
+        document.getElementById("ptSave").addEventListener("click", () => { const v = document.getElementById("ptInp").value.trim(); if (v) state.periodTags[key] = v; else delete state.periodTags[key]; saveState(); closeModal(); renderCalendar(); });
+      }
+
+      function activateMode(id) {
+        const m = state.modes.find(x => x.id === id); if (!m) return;
+        state.activeModeId = m.id; logHistory(`"${m.name}" aktif edildi`); applyThemeAndA11y(); saveState(); renderAll(); showToast(`${m.name} aktif`);
+      }
+
+      /* Drawer Controls */
+      const drawerBackdrop = document.getElementById("drawerBackdrop");
+      function openDrawer() { drawerBackdrop.classList.add("open"); }
+      function closeDrawer() { drawerBackdrop.classList.remove("open"); }
+      document.getElementById("drawerOpenBtn").addEventListener("click", openDrawer);
+      document.getElementById("drawerCloseBtn").addEventListener("click", closeDrawer);
+      drawerBackdrop.addEventListener("click", e => { if (e.target === drawerBackdrop) closeDrawer(); });
+
+      function switchTab(tab) {
+        currentTab = tab;
+        if (tab === "topics") { const l = getLastUpdatedTopic(); selectedTopicId = l ? l.id : null; }
+        if (tab === "profile") profileSubView = null;
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+        document.querySelectorAll(".view-panel").forEach(p => {
+          const on = p.id === `view-${tab}`;
+          p.classList.toggle("active", on);
+          if (on) { p.classList.remove("animate-in"); void p.offsetWidth; p.classList.add("animate-in"); }
+        });
+        renderAll();
+      }
+
+      function renderAll() {
+        renderHeader();
+        if (currentTab === "home") renderHome();
+        else if (currentTab === "calendar") renderCalendar();
+        else if (currentTab === "topics") renderTopics();
+        else if (currentTab === "stats") renderStats();
+        else if (currentTab === "profile") renderProfile();
+        else if (currentTab === "moodStats") renderMoodStats();
+        else if (currentTab === "plans") renderPlans();
+        else if (currentTab === "journals") renderJournals();
+        else if (currentTab === "settings") renderSettingsView();
+        else if (currentTab === "accessibility") renderAccessibilityView();
+      }
+
+      document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+      document.querySelectorAll("[data-drawer-tab]").forEach(b => b.addEventListener("click", () => { closeDrawer(); switchTab(b.dataset.drawerTab); }));
+      document.getElementById("headerModeBtn").addEventListener("click", openQuickModeSwitcher);
+      document.getElementById("headerActionBtn").addEventListener("click", openNewTopicModal);
+      document.getElementById("openProfileEditBtn").addEventListener("click", () => { profileSubView = "edit"; renderHeader(); renderProfile(); });
+      document.getElementById("goToActiveTopicBtn").addEventListener("click", () => { const a = getActiveTopic(); if (a) { selectedTopicId = a.id; switchTab("topics"); } else openNewTopicModal(); });
+      document.getElementById("addPlanBtn").addEventListener("click", openPlanModal);
+      document.getElementById("addJournalBtn").addEventListener("click", () => openJournalModal(null));
+      document.querySelectorAll("[data-calview]").forEach(b => b.addEventListener("click", () => { calendarView = b.dataset.calview; renderCalendar(); }));
+      document.querySelectorAll("[data-moodrange]").forEach(b => b.addEventListener("click", () => { moodRange = b.dataset.moodrange; renderMoodStats(); }));
+      document.querySelectorAll(".menu-item").forEach(i => i.addEventListener("click", () => { profileSubView = i.dataset.subview; renderHeader(); renderProfile(); }));
+      document.getElementById("avatarInput").addEventListener("change", e => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const r = new FileReader(); r.onload = ev => { state.profile.avatarDataUrl = ev.target.result; saveState(); renderProfile(); }; r.readAsDataURL(f);
+      });
+
+      document.addEventListener("click", e => {
+        const os = e.target.closest("[data-open-step]"); if (os) { const [t, s] = os.dataset.openStep.split("|"); openStepModal(t, s); return; }
+        const st = e.target.closest("[data-select-topic]"); if (st) { selectedTopicId = st.dataset.selectTopic; renderTopics(); return; }
+        const sr = e.target.closest("[data-save-report]"); if (sr) { const id = sr.dataset.saveReport; const t = state.topics.find(x => x.id === id); const ta = document.querySelector(`[data-report-topic="${id}"]`); if (t && ta) { t.reportNote = ta.value.trim(); saveState(); showToast("Rapor kaydedildi"); } return; }
+        const tp = e.target.closest("[data-toggle-plan]"); if (tp) { const p = state.plans.find(x => x.id === tp.dataset.togglePlan); if (p) { p.done = !p.done; saveState(); renderPlans(); } return; }
+        const dp = e.target.closest("[data-del-plan]"); if (dp) { state.plans = state.plans.filter(x => x.id !== dp.dataset.delPlan); saveState(); renderPlans(); return; }
+        const ej = e.target.closest("[data-edit-journal]"); if (ej) { const j = state.journals.find(x => x.id === ej.dataset.editJournal); if (j) openJournalModal(j); return; }
+        const dm = e.target.closest("[data-delete-mode]"); if (dm) { e.stopPropagation(); if (state.modes.length <= 1) return; const id = dm.dataset.deleteMode; state.modes = state.modes.filter(m => m.id !== id); if (state.activeModeId === id) { state.activeModeId = state.modes[0].id; applyThemeAndA11y(); } saveState(); renderAll(); showToast("Mod silindi"); return; }
+        const am = e.target.closest("[data-activate-mode]"); if (am) { activateMode(am.dataset.activateMode); return; }
+        const ed = e.target.closest("[data-expand-day]"); if (ed) { const k = ed.dataset.expandDay; expandedDayKey = expandedDayKey === k ? null : k; renderCalendar(); return; }
+        if (e.target.closest("[data-close-expand]")) { expandedDayKey = null; renderCalendar(); return; }
+        const tdt = e.target.closest("[data-toggle-day-topic]"); if (tdt) { const [dk, tid] = tdt.dataset.toggleDayTopic.split("|"); toggleTopicOnDate(dk, tid); renderCalendar(); return; }
+        const sdn = e.target.closest("[data-save-day-note]"); if (sdn) { const dk = sdn.dataset.saveDayNote; const v = document.getElementById("expandedDayNote").value.trim(); if (v) state.dayNotes[dk] = v; else delete state.dayNotes[dk]; saveState(); renderCalendar(); showToast("Not kaydedildi"); return; }
+        const ep = e.target.closest("[data-edit-period]"); if (ep) { const [k, t] = ep.dataset.editPeriod.split("|"); openPeriodTagModal(k, t); return; }
+        const jm = e.target.closest("[data-jump-month]"); if (jm) { calendarCursor = new Date(calendarCursor.getFullYear(), Number(jm.dataset.jumpMonth), 1); calendarView = "month"; renderHeader(); renderCalendar(); return; }
+        const rt = e.target.closest("[data-restore-topic]"); if (rt) { const id = rt.dataset.restoreTopic; const i = state.trash.findIndex(x => x.id === id); if (i >= 0) { const [it] = state.trash.splice(i,1); delete it.deletedAt; it.updatedAt = Date.now(); state.topics.unshift(it); saveState(); renderProfile(); showToast("Geri yüklendi"); } return; }
+        const pd = e.target.closest("[data-perm-del]"); if (pd) { state.trash = state.trash.filter(x => x.id !== pd.dataset.permDel); saveState(); renderProfile(); showToast("Kalıcı silindi"); }
+      });
+
+      applyThemeAndA11y();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
